@@ -11,8 +11,7 @@
  * anonymous random id kept in the browser's localStorage; the country comes
  * from a CDN country header when present, otherwise from the browser's time
  * zone. Bots are not recorded. Browsers logged in to the admin panel are
- * recorded with is_admin = 1, so the report can leave the owner's own visits
- * out (default) or show them for testing.
+ * recorded with is_admin = 1 and always left out of the report.
  * Report: admin/analytics-report.php. Helpers and table: analytics-lib.php.
  */
 require_once __DIR__ . '/db-config.php';

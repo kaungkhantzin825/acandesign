@@ -25,7 +25,6 @@ $rf = [ // report filter, passed to rp_where()
     'item_on_views' => $isBlog,                         // a document filter can't narrow page views
     'item'          => '',
     'visitor'       => '',
-    'own'           => false,                           // include the owner's own (admin-browser) events
 ];
 
 // ── Helpers ──────────────────────────────────────────────────────────────
@@ -64,9 +63,7 @@ function rp_where(array $f, DateTimeImmutable $from, DateTimeImmutable $to, ?str
         $sql .= ' AND visitor_id = ?';
         $params[] = $f['visitor'];
     }
-    if (!$f['own']) {
-        $sql .= ' AND is_admin = 0';
-    }
+    $sql .= ' AND is_admin = 0'; // the owner's own (admin-browser) visits are never reported
     return [$sql, $params];
 }
 
@@ -182,28 +179,13 @@ $item = (string)($_GET['item'] ?? '');
 $rf['item'] = isset($itemTitles[$item]) ? $item : '';
 $visitor = (string)($_GET['visitor'] ?? '');
 $rf['visitor'] = preg_match('/^[a-f0-9]{32}$/', $visitor) ? $visitor : '';
-// The owner's own (admin-browser) events: shown by default; ?own=0 / ?own=1
-// switches, and the choice is remembered in a cookie.
-$ownParam = (string)($_GET['own'] ?? '');
-if ($ownParam === '0' || $ownParam === '1') {
-    setcookie('acan_report_own', $ownParam, [
-        'expires'  => time() + 60 * 60 * 24 * 365,
-        'path'     => rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/',
-        'samesite' => 'Lax',
-        'httponly' => true,
-    ]);
-    $rf['own'] = $ownParam === '1';
-} else {
-    $rf['own'] = ($_COOKIE['acan_report_own'] ?? '1') !== '0';
-}
-
 switch ($range) {
     case 'today': $start = $today; break;
     case '7':     $start = $today->modify('-6 days'); break;
     case '90':    $start = $today->modify('-89 days'); break;
     case 'year':  $start = $today->setDate((int)$today->format('Y'), 1, 1); break;
     case 'all':
-        $firstAt = rp_query($conn, "SELECT MIN(created_at) AS first_at FROM analytics_events WHERE page_kind = ?", [$scope])[0]['first_at'];
+        $firstAt = rp_query($conn, "SELECT MIN(created_at) AS first_at FROM analytics_events WHERE page_kind = ? AND is_admin = 0", [$scope])[0]['first_at'];
         $start = $firstAt ? (new DateTimeImmutable($firstAt, $jst))->setTime(0, 0) : $today;
         break;
     case 'custom':
@@ -247,12 +229,7 @@ $rpState = [
     'group'   => $groupParam,
     'item'    => $rf['item'],
     'visitor' => $rf['visitor'],
-    'own'     => '', // remembered in a cookie, not carried in links
 ];
-
-// How many of this period's events are the owner's own (admin browser).
-[$w, $p] = rp_where(['own' => true] + $rf, $start, $end, null);
-$ownCount = (int)rp_query($conn, "SELECT COUNT(*) AS n FROM analytics_events WHERE $w AND is_admin = 1", $p)[0]['n'];
 
 // ── CSV export (events for the current filters) ──────────────────────────
 
@@ -268,14 +245,14 @@ if (($_GET['export'] ?? '') === 'csv') {
     fputcsv($fp, [
         t('ba.col_time'), t('ba.csv_type'), t('ba.csv_slug'), t('ba.csv_title'), t('ba.csv_target'), t('ba.csv_target_title'),
         t('ba.csv_source_page'), t('ba.csv_visitor'), t('ba.csv_new'), t('ba.col_country'), t('ba.csv_tz'), t('ba.csv_lang'),
-        t('ba.col_device'), t('ba.col_source'), t('ba.csv_ref_host'), t('ba.csv_seconds'), t('ba.csv_scroll'), t('ba.csv_admin'),
+        t('ba.col_device'), t('ba.col_source'), t('ba.csv_ref_host'), t('ba.csv_seconds'), t('ba.csv_scroll'),
     ]);
     foreach ($rows as $r) {
         fputcsv($fp, array_map('rp_csv_cell', [
             $r['created_at'], $eventNames[$r['event_type']] ?? $r['event_type'], $r['page_slug'], $r['page_title'],
             $r['target'], $r['target_title'], $r['source_page'], $r['visitor_id'], $r['is_new_visitor'],
             $r['country'], $r['timezone'], $r['language'], $r['device'], $r['referrer_type'],
-            $r['referrer_host'], $r['seconds_active'], $r['scroll_pct'], $r['is_admin'],
+            $r['referrer_host'], $r['seconds_active'], $r['scroll_pct'],
         ]));
     }
     fclose($fp);

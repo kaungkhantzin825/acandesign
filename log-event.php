@@ -13,6 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Clicks from a browser logged in to the admin panel (the site owner) are not
+// recorded, so the report only shows real visitors.
+if (isset($_COOKIE[session_name()]) && preg_match('/^[A-Za-z0-9,-]{1,128}$/', (string)$_COOKIE[session_name()])) {
+    session_start(['read_and_close' => true]);
+    if (!empty($_SESSION['admin_logged_in'])) {
+        echo json_encode(['ok' => true, 'skipped' => 'admin']);
+        exit;
+    }
+}
+
 $allowedEvents = [
     'click_phone_number',
     'click_email_info',

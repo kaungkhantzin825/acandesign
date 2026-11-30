@@ -80,7 +80,7 @@ $pct          = function (?float $v) { return $v === null ? '—' : number_forma
 
               <form method="GET" class="ba-custom" aria-label="<?= te('ba.custom') ?>">
                 <input type="hidden" name="range" value="custom">
-                <?= rp_hidden($rpState, ['tab', 'group', 'item', 'visitor', 'own']) ?>
+                <?= rp_hidden($rpState, ['tab', 'group', 'item', 'visitor']) ?>
                 <label class="sr-only" for="rpFrom"><?= te('ba.from') ?></label>
                 <input type="date" id="rpFrom" name="from" class="form-control form-control-sm" value="<?= $start->format('Y-m-d') ?>" max="<?= $today->format('Y-m-d') ?>" required>
                 <span class="text-muted">–</span>
@@ -97,7 +97,7 @@ $pct          = function (?float $v) { return $v === null ? '—' : number_forma
               </div>
 
               <form method="GET" class="ba-post-form">
-                <?= rp_hidden($rpState, ['tab', 'range', 'from', 'to', 'group', 'visitor', 'own']) ?>
+                <?= rp_hidden($rpState, ['tab', 'range', 'from', 'to', 'group', 'visitor']) ?>
                 <label class="sr-only" for="rpItem"><?= $isBlog ? te('ba.post') : te('dl.col_file') ?></label>
                 <select id="rpItem" name="item" class="custom-select custom-select-sm" data-autosubmit>
                   <option value=""><?= $isBlog ? te('ba.all_posts') : te('dl.all_files') ?></option>
@@ -112,19 +112,6 @@ $pct          = function (?float $v) { return $v === null ? '—' : number_forma
           </div>
         </div>
         <p class="small text-muted mt-n2 mb-2"><i class="fas fa-user-secret mr-1"></i><?= te('ba.privacy_note') ?></p>
-
-        <!-- The owner's own (admin-browser) visits: counted by default, one click to leave them out -->
-        <?php if ($ownCount > 0 && $rf['own']): ?>
-          <div class="alert alert-light border py-2 d-flex align-items-center flex-wrap ba-own">
-            <i class="fas fa-user-shield mr-2 text-warning"></i><?= te('ba.own_shown', ['n' => number_format($ownCount)]) ?>
-            <a href="<?= htmlspecialchars(rp_url($rpState, ['own' => '0'])) ?>" class="btn btn-sm btn-light border ml-auto"><i class="fas fa-eye-slash"></i> <?= te('ba.own_hide') ?></a>
-          </div>
-        <?php elseif ($ownCount > 0): ?>
-          <div class="alert alert-warning py-2 d-flex align-items-center flex-wrap ba-own">
-            <i class="fas fa-user-shield mr-2"></i><?= te('ba.own_hidden', ['n' => number_format($ownCount)]) ?>
-            <a href="<?= htmlspecialchars(rp_url($rpState, ['own' => '1'])) ?>" class="btn btn-sm btn-primary ml-auto"><i class="fas fa-eye"></i> <?= te('ba.own_show') ?></a>
-          </div>
-        <?php endif; ?>
 
         <?php if ($rf['visitor'] !== ''): ?>
           <div class="alert alert-info d-flex align-items-center">
@@ -328,9 +315,7 @@ $pct          = function (?float $v) { return $v === null ? '—' : number_forma
                   </td>
                   <td class="text-nowrap">
                     <a href="<?= htmlspecialchars(rp_url($rpState, ['visitor' => $ev['visitor_id']])) ?>" class="ba-visitor" title="<?= te('ba.visitor_history') ?>"><code><?= htmlspecialchars(substr($ev['visitor_id'], 0, 8)) ?></code></a>
-                    <?php if ($isView && (int)$ev['is_new_visitor'] === 1): ?><span class="badge badge-success ml-1"><?= te('ba.new') ?></span><?php endif; ?>
-                    <?php if ((int)$ev['is_admin'] === 1): ?><span class="badge badge-warning ml-1"><?= te('ba.admin_badge') ?></span><?php endif; ?>
-                  </td>
+                    <?php if ($isView && (int)$ev['is_new_visitor'] === 1): ?><span class="badge badge-success ml-1"><?= te('ba.new') ?></span><?php endif; ?>                  </td>
                   <td class="text-right"><?= $isView && (int)$ev['seconds_active'] > 0 ? htmlspecialchars(rp_duration((float)$ev['seconds_active'])) : '—' ?></td>
                   <td class="text-right"><?= $isView && ((int)$ev['scroll_pct'] > 0 || (int)$ev['seconds_active'] > 0) ? (int)$ev['scroll_pct'] . '%' : '—' ?></td>
                 </tr>
