@@ -673,6 +673,7 @@
                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/9/1</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年9月1日ミャンマーレポート（概況、人材関連）  .pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年9月</a></li>
                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/10/3</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年9月ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年10月</a></li>
                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/11/2</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年11月2日ミャンマーレポート（概況、人材関連）.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年11月</a></li>
+                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/3</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年11月 ミャンマーレポート（月次総括）｜A CAN SOLUTIONS.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年12月</a></li>
 
 
 
