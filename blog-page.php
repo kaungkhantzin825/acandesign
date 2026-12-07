@@ -2109,6 +2109,53 @@
         </li>
 
 
+
+
+
+
+
+
+
+
+          <li class="blog-card" data-cat="sunday-column">
+            <a href="ai_ensure_pages" class="blog-card__link">
+              <div class="blog-card__image">
+                <img src="assets/img/width_80150.png" alt="ミャンマーとの距離を、ゼロにする" width="300" height="170" loading="lazy" decoding="async" />
+              </div>
+              <div class="blog-card__content">
+                <div class="blog-card__header">
+                  <time class="blog-card__date" datetime="2026/12/6">2026/12/6</time>
+                </div>
+                <h3 class="blog-card__title">ミャンマーとの距離を、ゼロにする
+                
+                </p></h3>
+                <div class="blog-card__category">日曜コラム</div>
+                <div class="blog-card__tags" style="gap: 0px;">
+                  <span class="blog-card__tag">＃ミャンマーBPO</span>
+                 <span class="blog-card__tag">＃オフショア開発</span>
+
+                 <span class="blog-card__tag">＃24時間365日対応</span>
+                  <span class="blog-card__tag">＃チームマネジメント</span>
+                   <span class="blog-card__tag">＃組織づくり</span>
+                    <span class="blog-card__tag">＃報連相</span>
+                     <span class="blog-card__tag">＃納期管理</span>
+
+                      <span class="blog-card__tag">＃人材育成</span>
+
+                         <span class="blog-card__tag">＃経営者の視点</span>
+                           <span class="blog-card__tag">＃A CAN SOLUTIONS</span>
+                         
+
+
+               
+                     
+                </div>
+              </div>
+            </a>
+        </li>
+
+
+
         
 
 
