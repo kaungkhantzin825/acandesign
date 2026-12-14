@@ -2228,6 +2228,50 @@
 
 
 
+
+
+
+
+
+
+
+
+          <li class="blog-card" data-cat="sunday-column">
+            <a href="apparent_through" class="blog-card__link">
+              <div class="blog-card__image">
+                <img src="assets/img/widthSSSS_1600.png" alt="ミャンマーとの距離を、ゼロにする" width="300" height="170" loading="lazy" decoding="async" />
+              </div>
+              <div class="blog-card__content">
+                <div class="blog-card__header">
+                  <time class="blog-card__date" datetime="2026/12/13">2026/12/13</time>
+                </div>
+                <h3 class="blog-card__title">現場に足を運ぶことで、見えてきたもの
+                
+                </p></h3>
+                <div class="blog-card__category">日曜コラム</div>
+                <div class="blog-card__tags" style="gap: 0px;">
+                  <span class="blog-card__tag">＃現場主義</span>
+                  <span class="blog-card__tag">＃広島</span>
+               <span class="blog-card__tag">＃介護DX</span>
+               <span class="blog-card__tag">＃ITサポート</span>
+               <span class="blog-card__tag">＃ミャンマーBPO</span>
+               <span class="blog-card__tag">＃オフショア開発</span>
+               <span class="blog-card__tag">＃業務改善</span>
+               <span class="blog-card__tag">＃組織づくり</span>
+                <span class="blog-card__tag">＃経営者の視点</span>
+                 <span class="blog-card__tag">＃A CAN SOLUTIONS</span>
+
+                         
+
+
+               
+                     
+                </div>
+              </div>
+            </a>
+        </li>
+
+
         
 
 
