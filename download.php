@@ -48,8 +48,8 @@
       background: #fff;
       /* border-bottom: 1px solid #e2e8f0; */
       padding: 0.55rem 0;
-      width: 86%;
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
       font-size: 0.78rem;
       /* color: #9ca3af; */
     }
@@ -74,6 +74,17 @@
     }
 
     /* ══════════════════════════════
+       MAIN COLUMN (breadcrumb + pager + panel)
+    ══════════════════════════════ */
+    .dl-main-col {
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 697px;
+      min-width: 0;
+      margin-left: 77px;
+    }
+
+    /* ══════════════════════════════
        DOWNLOAD LIST PANEL
     ══════════════════════════════ */
     .dl-panel {
@@ -83,6 +94,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      width: 100%;
     }
 
     .dl-panel__head {
@@ -156,6 +168,69 @@
 
     .dl-scrollbar__thumb:active { cursor: grabbing; }
     .dl-scrollbar__thumb:hover { background: #a07030; }
+
+    /* ══════════════════════════════
+       PAGINATION — switched on by the script at the end of the page
+       (.dl-body.is-paged). All cards stay in the scroll box so the gold
+       scrollbar scrolls through every document; ‹ › jumps between pages and
+       manual scrolling keeps the page indicator in sync.
+    ══════════════════════════════ */
+
+    /* Count bar between the breadcrumb and the box (same look as /blog-page) */
+    .dl-pager-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      height: 30px;
+      margin: 0 0 0.5rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+    .dl-pager-info[hidden] { display: none; }
+    .dl-pager-info strong {
+      color: #12499e;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 700;
+      margin: 0 0.15em;
+    }
+    .dl-pager-info__nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.75rem;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    /* ‹ › page arrows — square, same look as the blog's category tabs */
+    .dl-pager__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .dl-pager__btn:hover:not(:disabled) {
+      background: #f0f4ff;
+      border-color: #12499e;
+      color: #12499e;
+    }
+    .dl-pager__btn:disabled { opacity: 0.35; cursor: default; }
+    .dl-pager__arrow { font-size: 1.1rem; line-height: 1; }
 
     /* Download Card */
     .dl-card {
@@ -237,6 +312,8 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      flex: 0 0 364px;
+      min-width: 0;
     }
 
     /* Merits */
@@ -532,15 +609,14 @@
        RESPONSIVE
     ══════════════════════════════ */
     @media (min-width: 769px) {
-      .dl-breadcrumb { width: auto; margin: 0 1rem 0 249px; font-size: 0.78rem; }
-      .dl-panel { margin-left: 77px; width: 697px; height: 600px; }
+      .dl-panel { height: 600px; }
       .dl-contact { padding-left: 0; }
     }
 
     @media (max-width: 768px) {
 
       /* Breadcrumb */
-      .dl-breadcrumb { width: 92%; margin: 0 auto; }
+      .dl-breadcrumb { width: 100%; margin: 0; }
 
       /* Body — stack panel + sidebar vertically */
       .dl-body {
@@ -608,16 +684,22 @@
     }
 
     /* ── Tablet / small-laptop layout ──
-       The list panel (697px + 77px offset) and sidebar (364px) are fixed
+       The list column (697px + 77px offset) and sidebar (364px) are fixed
        widths, which overflow below ~1300px. Let them flex, then stack. */
     @media (min-width: 769px) and (max-width: 1300px) {
-      .dl-breadcrumb { margin-left: 7%; }
-      .dl-panel { margin-left: 0; width: auto; flex: 0 1 697px; min-width: 0; }
+      .dl-main-col { margin-left: 0; }
       .dl-sidebar { flex: 0 0 330px; min-width: 0; }
       .dl-merits { width: 100%; }
     }
+    /* Desktop: align the sidebar's merits card top with the list box top
+       (below the breadcrumb and, when paged, the count bar). */
+    @media (min-width: 1101px) {
+      .dl-merits { margin-top: 39px; }
+      .dl-body.is-paged .dl-merits { margin-top: calc(39px + 38px); }
+    }
     @media (max-width: 1100px) {
-      .dl-breadcrumb { width: 92%; margin: 0 auto; }
+      .dl-main-col { width: 100%; margin-left: 0; flex: none; }
+      .dl-breadcrumb { width: 100%; margin: 0; }
       .dl-body { flex-direction: column; width: 92%; gap: 1rem; align-items: stretch; }
       .dl-panel { width: 100%; flex: none; }
       .dl-sidebar { width: 100%; flex: none; }
@@ -644,22 +726,28 @@
     <?php include 'header/download-header.php'; ?>
  
 
-  <!-- ── Breadcrumb ── -->
-  <nav class="dl-breadcrumb" aria-label="Breadcrumb">
-    <a href="/">HOME</a> &rsaquo; 営業資料
-  </nav>
-
   <!-- ── Main Body ── -->
   <div class="dl-body">
 
-    <!-- Left: Download list -->
-    <div class="dl-panel">
-      <div class="dl-panel__head">
-        <span class="dl-panel__head-icon"><img src="assets/img/cacb3930-f2a0-4c51-a120-b09b169a4851.webp" alt="" style="width: 42px;height: 38px;" loading="lazy" decoding="async" width="800" height="800" /></span>
-        ダウンロード資料一覧
-      </div>
-      <div class="dl-panel__sub">資料の概要をご確認の上、ダウンロードしてください。</div>
-      <div class="dl-scroll-wrapper">
+    <!-- Left column: Breadcrumb + Pager + Download list -->
+    <div class="dl-main-col">
+
+      <!-- ── Breadcrumb ── -->
+      <nav class="dl-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">HOME</a> &rsaquo; 営業資料
+      </nav>
+
+      <!-- ── Document count + page arrows (filled by the pagination script) ── -->
+      <div class="dl-pager-info" id="dl-pager-info" aria-live="polite" hidden></div>
+
+      <!-- Left: Download list -->
+      <div class="dl-panel">
+        <div class="dl-panel__head">
+          <span class="dl-panel__head-icon"><img src="assets/img/cacb3930-f2a0-4c51-a120-b09b169a4851.webp" alt="" style="width: 42px;height: 38px;" loading="lazy" decoding="async" width="800" height="800" /></span>
+          ダウンロード資料一覧
+        </div>
+        <div class="dl-panel__sub">資料の概要をご確認の上、ダウンロードしてください。</div>
+        <div class="dl-scroll-wrapper">
       <div class="dl-panel__scroll" id="dl-scroll">
 
         <!-- Card 1 -->
@@ -1216,6 +1304,19 @@
 
 
       </div>
+      <script>
+        // Newest document first. The cards above stay in the order they were written
+        // (oldest first, new ones added at the bottom); this only shows them in
+        // reverse, so the last card added appears at the top. Without JavaScript
+        // the original order shows.
+        (function () {
+          var box = document.getElementById("dl-scroll");
+          if (!box) return;
+          Array.prototype.slice.call(box.children).filter(function (el) {
+            return el.classList.contains("dl-card");
+          }).reverse().forEach(function (card) { box.appendChild(card); });
+        })();
+      </script>
       <div class="dl-scrollbar" id="dl-scrollbar">
         <div class="dl-scrollbar__thumb" id="dl-thumb"></div>
       </div>
@@ -1224,6 +1325,7 @@
         <span class="dl-panel__notice-icon">!</span>
         その他の資料やご不明点がございましたら、お気軽にお問い合わせください
       </a>
+    </div>
     </div>
 
     <!-- Right: Sidebar -->
@@ -1308,5 +1410,143 @@
   <?php include 'footer.php'; ?>
 
   <script src="assets/js/main.js" defer></script>
+  <script>
+    // ── Pagination + Full-List Scroll ──
+    // All documents stay inside the scroll box so the gold scrollbar scrolls
+    // through every card (newest first, after the reverse script above). The
+    // pager bar shows 10 documents per page; clicking ‹ › jumps the scroll box
+    // to that page, and scrolling manually updates the pager bar to match.
+    (function () {
+      "use strict";
+      var PER_PAGE = 10;
+      var STORE = "acan_dl_pager";
+      var body = document.querySelector(".dl-body");
+      var box = document.getElementById("dl-scroll");
+      var info = document.getElementById("dl-pager-info");
+      if (!body || !box || !info) return;
+      var page = 1;
+      var ignoreScrollUntil = 0;
+
+      function getCards() {
+        return Array.prototype.filter.call(box.children, function (el) {
+          return el.classList.contains("dl-card");
+        });
+      }
+      function make(tag, cls, text) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text != null) el.textContent = text;
+        return el;
+      }
+      // role: "prev" / "next"; target 0 = disabled (first / last page)
+      function arrow(role, target, label, symbol) {
+        var b = make("button", "dl-pager__btn");
+        b.type = "button";
+        b.setAttribute("data-role", role);
+        b.setAttribute("aria-label", label);
+        if (target > 0) b.setAttribute("data-page", target); else b.disabled = true;
+        b.appendChild(make("span", "dl-pager__arrow", symbol));
+        return b;
+      }
+      function itemScrollTop(item) {
+        var boxRect = box.getBoundingClientRect();
+        var itemRect = item.getBoundingClientRect();
+        return box.scrollTop + (itemRect.top - boxRect.top);
+      }
+
+      function renderBar(cards) {
+        var total = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+        page = Math.min(Math.max(1, page), total);
+        var first = (page - 1) * PER_PAGE;
+        var last = Math.min(first + PER_PAGE, cards.length);
+
+        // 全37件中 1〜10件を表示   ‹ 1 / 4 ›
+        info.textContent = "";
+        var count = make("span", "dl-pager-info__count");
+        count.appendChild(document.createTextNode("全"));
+        count.appendChild(make("strong", "", String(cards.length)));
+        count.appendChild(document.createTextNode("件中"));
+        count.appendChild(make("strong", "", cards.length ? (first + 1) + "〜" + last : "0"));
+        count.appendChild(document.createTextNode("件を表示"));
+        info.appendChild(count);
+
+        var mini = make("span", "dl-pager-info__nav");
+        mini.appendChild(arrow("prev", page > 1 ? page - 1 : 0, "前のページ", "‹"));
+        mini.appendChild(make("span", "", page + " / " + total));
+        mini.appendChild(arrow("next", page < total ? page + 1 : 0, "次のページ", "›"));
+        info.appendChild(mini);
+        info.hidden = false;
+
+        try { sessionStorage.setItem(STORE, String(page)); } catch (e) {}
+      }
+
+      function jumpToPage(targetPage) {
+        var cards = getCards();
+        var total = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+        page = Math.min(Math.max(1, targetPage), total);
+        var first = (page - 1) * PER_PAGE;
+        var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+        var targetTop = (first === 0 || !cards[first])
+          ? 0
+          : Math.min(maxScroll, Math.max(0, itemScrollTop(cards[first])));
+
+        ignoreScrollUntil = Date.now() + 120;
+        box.scrollTop = targetTop;
+        box.dispatchEvent(new Event("scroll"));
+        renderBar(cards);
+      }
+
+      info.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-page]");
+        if (!b) return;
+        var role = b.getAttribute("data-role");
+        jumpToPage(parseInt(b.getAttribute("data-page"), 10));
+        // The arrows were rebuilt: keep keyboard focus on the same one (or the
+        // other one when this end is reached)
+        var again = info.querySelector('[data-role="' + role + '"]:not(:disabled)') ||
+                    info.querySelector("[data-page]");
+        if (again) { try { again.focus({ preventScroll: true }); } catch (e2) { again.focus(); } }
+      });
+
+      box.addEventListener("scroll", function () {
+        if (Date.now() < ignoreScrollUntil) return;
+        var cards = getCards();
+        var total = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+        var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+        var detected = 1;
+        if (maxScroll > 0) {
+          if (box.scrollTop >= maxScroll - 6) {
+            detected = total;
+          } else {
+            var topIdx = 0;
+            for (var i = 0; i < cards.length; i++) {
+              if (itemScrollTop(cards[i]) >= box.scrollTop - 24) {
+                topIdx = i;
+                break;
+              }
+            }
+            detected = Math.min(total, Math.floor(topIdx / PER_PAGE) + 1);
+          }
+        }
+        if (detected !== page) {
+          page = detected;
+          renderBar(cards);
+        }
+      });
+
+      // Coming back (Back button / reload): restore the page
+      var how = "";
+      try { how = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+      body.classList.add("is-paged");
+      if (how === "back_forward" || how === "reload") {
+        try { page = parseInt(sessionStorage.getItem(STORE), 10) || 1; } catch (e) {}
+      }
+      if (page > 1) {
+        jumpToPage(page);
+      } else {
+        renderBar(getCards());
+      }
+    })();
+  </script>
 </body>
 </html>

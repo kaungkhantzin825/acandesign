@@ -507,6 +507,69 @@
 
     .blog-card[hidden] { display: none !important; }
 
+    /* ══════════════════════════════
+       PAGINATION — switched on by the script at the end of the page
+       (.dl-body.is-paged). All posts stay in the scroll box so the gold
+       scrollbar scrolls through every post; ‹ › jumps between pages and
+       manual scrolling keeps the page indicator in sync.
+    ══════════════════════════════ */
+
+    /* Count bar between the tabs and the box */
+    .blog-pager-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      height: 30px;
+      margin: -0.25rem 0 0.5rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+    .blog-pager-info[hidden] { display: none; }
+    .blog-pager-info strong {
+      color: #12499e;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 700;
+      margin: 0 0.15em;
+    }
+    .blog-pager-info__nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.75rem;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    /* ‹ › page arrows — square, same look as the category tabs */
+    .blog-pager__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .blog-pager__btn:hover:not(:disabled) {
+      background: #f0f4ff;
+      border-color: #12499e;
+      color: #12499e;
+    }
+    .blog-pager__btn:disabled { opacity: 0.35; cursor: default; }
+    .blog-pager__arrow { font-size: 1.1rem; line-height: 1; }
+
     /* Sidebar CTA image card */
     .dl-sidebar-cta {
       border-radius: 8px;
@@ -816,6 +879,12 @@
       .blog-filter-tabs { width: 100%; margin: 0.75rem 0 1rem; }
     }
 
+    /* Desktop: the count bar pushes the box down 34px, so move the sidebar's
+       category box down by the same amount to keep their tops level. */
+    @media (min-width: 1024px) {
+      .dl-body.is-paged .blog-category-box { margin-top: calc(95px + 34px); }
+    }
+
     @media (max-width: 768px) {
       .dl-hero { width: 100%; }
 
@@ -921,6 +990,9 @@
         <button type="button" class="blog-filter-tab" data-filter="myanmar">ミャンマーアウトソーシング</button>
         <button type="button" class="blog-filter-tab" data-filter="sunday-column">日曜コラム</button>
       </div>
+
+      <!-- ── Post count + page arrows (filled by the pagination script) ── -->
+      <div class="blog-pager-info" id="blog-pager-info" aria-live="polite" hidden></div>
 
       <!-- Left: Blog list -->
       <div class="dl-panel">
@@ -2161,6 +2233,28 @@
 
 
         </ul>
+        <script>
+          // Newest post first. The cards above stay in the order they were written
+          // (oldest first, new ones added at the bottom); this only changes the order
+          // they are shown in, sorted by the date printed on each card. Same date:
+          // the card added later comes first. Without JavaScript the original order shows.
+          (function () {
+            var list = document.querySelector(".blog-list");
+            if (!list) return;
+            var cards = Array.prototype.slice.call(list.children).filter(function (el) {
+              return el.classList.contains("blog-card");
+            });
+            function dateKey(card) {
+              var t = card.querySelector("time");
+              if (!t) return 0;
+              var m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(t.textContent) || /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(t.getAttribute("datetime") || "");
+              return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0;
+            }
+            cards.map(function (card, i) { return { card: card, key: dateKey(card), i: i }; })
+              .sort(function (a, b) { return (b.key - a.key) || (b.i - a.i); })
+              .forEach(function (item) { list.appendChild(item.card); });
+          })();
+        </script>
       </div>
       <div class="dl-scrollbar" id="dl-scrollbar">
         <div class="dl-scrollbar__thumb" id="dl-thumb"></div>
@@ -2336,6 +2430,166 @@
 
       // Initial position
       updateThumb();
+    })();
+  </script>
+  <script>
+    // ── Pagination + Full-List Scroll ──
+    // All posts in the selected category stay inside the scroll box so the gold
+    // scrollbar scrolls through every post (newest first, after the sort above).
+    // The pager bar shows 10 posts per page; clicking ‹ › jumps the scroll box
+    // to that page, and scrolling manually updates the pager bar to match.
+    (function () {
+      "use strict";
+      var PER_PAGE = 10;
+      var STORE = "acan_blog_pager";
+      var body = document.querySelector(".dl-body");
+      var list = document.querySelector(".blog-list");
+      var box = document.getElementById("dl-scroll");
+      var info = document.getElementById("blog-pager-info");
+      if (!body || !list || !box || !info) return;
+      var page = 1;
+      var ignoreScrollUntil = 0;
+
+      function cardsInList() {
+        return Array.prototype.filter.call(list.children, function (el) {
+          return el.classList.contains("blog-card");
+        });
+      }
+      function getShown() {
+        return cardsInList().filter(function (c) { return !c.hidden; });
+      }
+      function activeFilter() {
+        var tab = document.querySelector(".blog-filter-tab.is-active");
+        return tab ? tab.getAttribute("data-filter") : "all";
+      }
+      function make(tag, cls, text) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text != null) el.textContent = text;
+        return el;
+      }
+      // role: "prev" / "next"; target 0 = disabled (first / last page)
+      function arrow(role, target, label, symbol) {
+        var b = make("button", "blog-pager__btn");
+        b.type = "button";
+        b.setAttribute("data-role", role);
+        b.setAttribute("aria-label", label);
+        if (target > 0) b.setAttribute("data-page", target); else b.disabled = true;
+        b.appendChild(make("span", "blog-pager__arrow", symbol));
+        return b;
+      }
+      function itemScrollTop(item) {
+        var boxRect = box.getBoundingClientRect();
+        var itemRect = item.getBoundingClientRect();
+        return box.scrollTop + (itemRect.top - boxRect.top);
+      }
+
+      function renderBar(shown) {
+        var total = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+        page = Math.min(Math.max(1, page), total);
+        var first = (page - 1) * PER_PAGE;
+        var last = Math.min(first + PER_PAGE, shown.length);
+
+        // Top bar: 全40件中 1〜10件を表示   ‹ 1 / 4 ›
+        info.textContent = "";
+        var count = make("span", "blog-pager-info__count");
+        count.appendChild(document.createTextNode("全"));
+        count.appendChild(make("strong", "", String(shown.length)));
+        count.appendChild(document.createTextNode("件中"));
+        count.appendChild(make("strong", "", shown.length ? (first + 1) + "〜" + last : "0"));
+        count.appendChild(document.createTextNode("件を表示"));
+        info.appendChild(count);
+
+        var mini = make("span", "blog-pager-info__nav");
+        mini.appendChild(arrow("prev", page > 1 ? page - 1 : 0, "前のページ", "‹"));
+        mini.appendChild(make("span", "", page + " / " + total));
+        mini.appendChild(arrow("next", page < total ? page + 1 : 0, "次のページ", "›"));
+        info.appendChild(mini);
+        info.hidden = false;
+
+        try { sessionStorage.setItem(STORE, JSON.stringify({ filter: activeFilter(), page: page })); } catch (e) {}
+      }
+
+      function jumpToPage(targetPage) {
+        var shown = getShown();
+        var total = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+        page = Math.min(Math.max(1, targetPage), total);
+        var first = (page - 1) * PER_PAGE;
+        var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+        var targetTop = (first === 0 || !shown[first])
+          ? 0
+          : Math.min(maxScroll, Math.max(0, itemScrollTop(shown[first]) - 6));
+
+        ignoreScrollUntil = Date.now() + 120;
+        box.scrollTop = targetTop;
+        box.dispatchEvent(new Event("scroll"));
+        renderBar(shown);
+      }
+
+      info.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-page]");
+        if (!b) return;
+        var role = b.getAttribute("data-role");
+        jumpToPage(parseInt(b.getAttribute("data-page"), 10));
+        // The arrows were rebuilt: keep keyboard focus on the same one (or the
+        // other one when this end is reached)
+        var again = info.querySelector('[data-role="' + role + '"]:not(:disabled)') ||
+                    info.querySelector("[data-page]");
+        if (again) { try { again.focus({ preventScroll: true }); } catch (e2) { again.focus(); } }
+      });
+
+      box.addEventListener("scroll", function () {
+        if (Date.now() < ignoreScrollUntil) return;
+        var shown = getShown();
+        var total = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+        var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+        var detected = 1;
+        if (maxScroll > 0) {
+          if (box.scrollTop >= maxScroll - 6) {
+            detected = total;
+          } else {
+            var topIdx = 0;
+            for (var i = 0; i < shown.length; i++) {
+              if (itemScrollTop(shown[i]) >= box.scrollTop - 20) {
+                topIdx = i;
+                break;
+              }
+            }
+            detected = Math.min(total, Math.floor(topIdx / PER_PAGE) + 1);
+          }
+        }
+        if (detected !== page) {
+          page = detected;
+          renderBar(shown);
+        }
+      });
+
+      // A category tab / sidebar item was clicked: the filter script has already
+      // run (it listens on the button itself), so start that category at page 1.
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".blog-filter-tab, .blog-category-item")) {
+          jumpToPage(1);
+        }
+      });
+
+      // Coming back (Back button / reload): restore the category and page
+      var saved = null, how = "";
+      try { saved = JSON.parse(sessionStorage.getItem(STORE) || "null"); } catch (e) {}
+      try { how = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+      body.classList.add("is-paged");
+      if (saved && (how === "back_forward" || how === "reload")) {
+        var tab = saved.filter && saved.filter !== "all" &&
+          Array.prototype.filter.call(document.querySelectorAll(".blog-filter-tab"), function (t) {
+            return t.getAttribute("data-filter") === saved.filter;
+          })[0];
+        if (tab) tab.click();
+        page = parseInt(saved.page, 10) || 1;
+      }
+      if (page > 1) {
+        jumpToPage(page);
+      } else {
+        renderBar(getShown());
+      }
     })();
   </script>
 </body>

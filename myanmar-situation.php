@@ -190,6 +190,68 @@
     }
 
     /* ══════════════════════════════
+       PAGINATION — count + ‹ › arrows above each box (same look as /blog-page
+       and /download). All items stay in the scroll box so the gold scrollbar
+       scrolls through every post; ‹ › jumps between pages and manual scrolling
+       keeps the page indicator in sync.
+    ══════════════════════════════ */
+
+    .ms-pager-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      height: 30px;
+      margin: -0.25rem 0 0.5rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+    .ms-pager-info[hidden] { display: none; }
+    .ms-pager-info strong {
+      color: #12499e;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 700;
+      margin: 0 0.15em;
+    }
+    .ms-pager-info__nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.75rem;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    /* ‹ › page arrows — square, same look as /blog-page and /download */
+    .ms-pager__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .ms-pager__btn:hover:not(:disabled) {
+      background: #f0f4ff;
+      border-color: #12499e;
+      color: #12499e;
+    }
+    .ms-pager__btn:disabled { opacity: 0.35; cursor: default; }
+    .ms-pager__arrow { font-size: 1.1rem; line-height: 1; }
+
+    /* ══════════════════════════════
        STATS (基本情報)
     ══════════════════════════════ */
     .ms-stats__grid {
@@ -611,6 +673,8 @@
             <p class="myanmar-dual__title">ミャンマー状況</p>
             <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;生活物価等、市民生活のデータです。</p>
           </div>
+          <!-- Item count + page arrows (filled by the pagination script) -->
+          <div class="ms-pager-info" id="ms-pager-left" aria-live="polite" hidden></div>
           <div class="myanmar-dual__box">
           <div class="myanmar-scroll-wrapper">
             <div class="myanmar-list__scroll" id="myanmar-scroll">
@@ -660,6 +724,8 @@
             <p class="myanmar-dual__title">ミャンマーレポート</p>
             <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;事業環境、人事関連等、事業にまつわる情報をまとめています</p>
           </div>
+          <!-- Item count + page arrows (filled by the pagination script) -->
+          <div class="ms-pager-info" id="ms-pager-right" aria-live="polite" hidden></div>
           <div class="myanmar-dual__box">
           <div class="myanmar-scroll-wrapper">
             <div class="myanmar-list__scroll" id="myanmar-scroll-r">
@@ -679,6 +745,29 @@
 
 
               </ul>
+              <script>
+                // Newest first, in both lists (ミャンマー状況 and ミャンマーレポート). The items
+                // above stay in the order they were written (oldest first, new ones added
+                // at the bottom); this only changes the order they are shown in, sorted by
+                // the date printed on each item. Same date: the item added later comes
+                // first. Without JavaScript the original order shows.
+                (function () {
+                  var lists = document.querySelectorAll(".myanmar-list");
+                  Array.prototype.forEach.call(lists, function (list) {
+                    var items = Array.prototype.slice.call(list.children).filter(function (el) {
+                      return el.classList.contains("myanmar-list__item");
+                    });
+                    function dateKey(item) {
+                      var d = item.querySelector(".myanmar-list__date");
+                      var m = d && /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(d.textContent);
+                      return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0;
+                    }
+                    items.map(function (item, i) { return { item: item, key: dateKey(item), i: i }; })
+                      .sort(function (a, b) { return (b.key - a.key) || (b.i - a.i); })
+                      .forEach(function (entry) { list.appendChild(entry.item); });
+                  });
+                })();
+              </script>
             </div>
             <div class="myanmar-scrollbar" id="myanmar-scrollbar-r">
               <div class="myanmar-scrollbar__thumb" id="myanmar-thumb-r"></div>
@@ -841,6 +930,164 @@
         if (label) label.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;登録する&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
       });
     });
+  </script>
+  <script>
+    // ── Pagination + Full-List Scroll ──
+    // All items stay inside the scroll box so the gold scrollbar scrolls through
+    // every post (newest first, after the sort script above). The pager bar
+    // shows 10 items per page; clicking ‹ › jumps the scroll box to that page,
+    // and scrolling manually updates the pager bar to match.
+    (function () {
+      "use strict";
+      var PER_PAGE = 10;
+      var STORE = "acan_ms_pager";
+
+      function make(tag, cls, text) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text != null) el.textContent = text;
+        return el;
+      }
+
+      function arrow(role, target, label, symbol) {
+        var b = make("button", "ms-pager__btn");
+        b.type = "button";
+        b.setAttribute("data-role", role);
+        b.setAttribute("aria-label", label);
+        if (target > 0) b.setAttribute("data-page", target); else b.disabled = true;
+        b.appendChild(make("span", "ms-pager__arrow", symbol));
+        return b;
+      }
+
+      function readSaved() {
+        try { return JSON.parse(sessionStorage.getItem(STORE) || "{}") || {}; } catch (e) { return {}; }
+      }
+
+      function saveState(key, page) {
+        try {
+          var state = readSaved();
+          state[key] = page;
+          sessionStorage.setItem(STORE, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function initPager(key, scrollId, infoId) {
+        var box = document.getElementById(scrollId);
+        var info = document.getElementById(infoId);
+        if (!box || !info) return;
+        var list = box.querySelector(".myanmar-list");
+        if (!list) return;
+
+        var page = 1;
+        var ignoreScrollUntil = 0;
+        var how = "";
+        try { how = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+        if (how === "back_forward" || how === "reload") {
+          var saved = readSaved();
+          page = parseInt(saved[key], 10) || 1;
+        }
+
+        function getItems() {
+          return Array.prototype.filter.call(list.children, function (el) {
+            return el.classList.contains("myanmar-list__item");
+          });
+        }
+
+        function itemScrollTop(item) {
+          var cell = item.firstElementChild || item;
+          var boxRect = box.getBoundingClientRect();
+          var cellRect = cell.getBoundingClientRect();
+          return box.scrollTop + (cellRect.top - boxRect.top);
+        }
+
+        function renderBar(items) {
+          var total = Math.max(1, Math.ceil(items.length / PER_PAGE));
+          page = Math.min(Math.max(1, page), total);
+          var first = (page - 1) * PER_PAGE;
+          var last = Math.min(first + PER_PAGE, items.length);
+
+          // 全26件中 1〜10件を表示   ‹ 1 / 3 ›
+          info.textContent = "";
+          var count = make("span", "ms-pager-info__count");
+          count.appendChild(document.createTextNode("全"));
+          count.appendChild(make("strong", "", String(items.length)));
+          count.appendChild(document.createTextNode("件中"));
+          count.appendChild(make("strong", "", items.length ? (first + 1) + "〜" + last : "0"));
+          count.appendChild(document.createTextNode("件を表示"));
+          info.appendChild(count);
+
+          var mini = make("span", "ms-pager-info__nav");
+          mini.appendChild(arrow("prev", page > 1 ? page - 1 : 0, "前のページ", "‹"));
+          mini.appendChild(make("span", "", page + " / " + total));
+          mini.appendChild(arrow("next", page < total ? page + 1 : 0, "次のページ", "›"));
+          info.appendChild(mini);
+          info.hidden = false;
+
+          saveState(key, page);
+        }
+
+        function jumpToPage(targetPage) {
+          var items = getItems();
+          var total = Math.max(1, Math.ceil(items.length / PER_PAGE));
+          page = Math.min(Math.max(1, targetPage), total);
+          var first = (page - 1) * PER_PAGE;
+          var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+          var targetTop = (first === 0 || !items[first])
+            ? 0
+            : Math.min(maxScroll, Math.max(0, itemScrollTop(items[first]) - 4));
+
+          ignoreScrollUntil = Date.now() + 120;
+          box.scrollTop = targetTop;
+          box.dispatchEvent(new Event("scroll"));
+          renderBar(items);
+        }
+
+        info.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-page]");
+          if (!b) return;
+          var role = b.getAttribute("data-role");
+          jumpToPage(parseInt(b.getAttribute("data-page"), 10));
+          var again = info.querySelector('[data-role="' + role + '"]:not(:disabled)') ||
+                      info.querySelector("[data-page]");
+          if (again) { try { again.focus({ preventScroll: true }); } catch (e2) { again.focus(); } }
+        });
+
+        box.addEventListener("scroll", function () {
+          if (Date.now() < ignoreScrollUntil) return;
+          var items = getItems();
+          var total = Math.max(1, Math.ceil(items.length / PER_PAGE));
+          var maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+          var detected = 1;
+          if (maxScroll > 0) {
+            if (box.scrollTop >= maxScroll - 6) {
+              detected = total;
+            } else {
+              var topIdx = 0;
+              for (var i = 0; i < items.length; i++) {
+                if (itemScrollTop(items[i]) >= box.scrollTop - 12) {
+                  topIdx = i;
+                  break;
+                }
+              }
+              detected = Math.min(total, Math.floor(topIdx / PER_PAGE) + 1);
+            }
+          }
+          if (detected !== page) {
+            page = detected;
+            renderBar(items);
+          }
+        });
+
+        if (page > 1) {
+          jumpToPage(page);
+        } else {
+          renderBar(getItems());
+        }
+      }
+
+      initPager("left", "myanmar-scroll", "ms-pager-left");
+      initPager("right", "myanmar-scroll-r", "ms-pager-right");
+    })();
   </script>
 </body>
 </html>
