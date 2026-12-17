@@ -151,7 +151,27 @@
     /* ══════════════════════════════
        MYANMAR DUAL LIST — column headers
     ══════════════════════════════ */
-    .myanmar-dual__head { margin-bottom: 0.75rem; max-width: 100%; }
+    .myanmar-dual__head {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;             /* stack on narrow columns */
+      gap: 0.5rem 0.75rem;
+      margin-bottom: 0.75rem;
+      max-width: 100%;
+    }
+    .myanmar-dual__head-text { flex: 1 1 200px; min-width: 0; }
+    .ms-list-search {
+      position: relative;
+      flex: 0 1 220px;
+      min-width: 160px;
+      align-self: center;
+    }
+    .ms-list-search__input {
+      padding: 0.4rem 2.2rem 0.4rem 2rem;  /* smaller than the page-level bar */
+      font-size: 0.78rem;
+      background-size: 14px 14px;
+      background-position: left 0.55rem center;
+    }
     .myanmar-dual__title {
       font-size: 0.95rem;
       font-weight: 700;
@@ -195,6 +215,62 @@
        scrolls through every post; ‹ › jumps between pages and manual scrolling
        keeps the page indicator in sync.
     ══════════════════════════════ */
+
+    /* ══════════════════════════════
+       FILTER BAR — year dropdown above both columns (search box lives inside
+       each column header, see .ms-list-search above). Hiding an item only
+       sets a class; the HTML keeps every row for search engines.
+    ══════════════════════════════ */
+    .ms-list-search__input { width: 100%; }
+    .ms-filter-bar__input {
+      width: 100%;
+      padding: 0.55rem 2.5rem 0.55rem 2.3rem;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.88rem;
+      color: #1a1a2e;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat left 0.7rem center / 16px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .ms-filter-bar__input::placeholder { color: #9ca3af; }
+    .ms-filter-bar__input:focus {
+      outline: none;
+      border-color: #12499e;
+      box-shadow: 0 0 0 3px rgba(18, 73, 158, 0.12);
+    }
+    .ms-filter-bar__clear {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: none;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ms-filter-bar__clear:hover { background: #d1d5db; color: #374151; }
+    .ms-filter-bar__clear[hidden] { display: none; }
+
+    .myanmar-list__item.is-filter-hidden { display: none !important; }
+
+    .ms-empty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .ms-empty[hidden] { display: none; }
 
     .ms-pager-info {
       display: flex;
@@ -665,19 +741,28 @@
 
     <!-- ── Two-column list (reused from index.php's Myanmar situation section) ── -->
     <section class="ms-section myanmar-section">
+
       <div class="myanmar-dual">
 
         <!-- Left column: full list -->
         <div class="myanmar-dual__col myanmar-dual__col--left">
           <div class="myanmar-dual__head">
-            <p class="myanmar-dual__title">ミャンマー状況</p>
-            <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;生活物価等、市民生活のデータです。</p>
+            <div class="myanmar-dual__head-text">
+              <p class="myanmar-dual__title">ミャンマー状況</p>
+              <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;生活物価等、市民生活のデータです。</p>
+            </div>
+            <div class="ms-list-search">
+              <label for="ms-search-left" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">このリストを検索</label>
+              <input type="search" id="ms-search-left" class="ms-filter-bar__input ms-list-search__input" placeholder="このリストを検索" autocomplete="off" />
+              <button type="button" class="ms-filter-bar__clear" id="ms-search-left-clear" aria-label="検索をクリア" hidden>×</button>
+            </div>
           </div>
           <!-- Item count + page arrows (filled by the pagination script) -->
           <div class="ms-pager-info" id="ms-pager-left" aria-live="polite" hidden></div>
           <div class="myanmar-dual__box">
           <div class="myanmar-scroll-wrapper">
             <div class="myanmar-list__scroll" id="myanmar-scroll">
+              <p class="ms-empty" id="ms-empty-left" hidden>該当するレポートが見つかりません</p>
               <ul class="myanmar-list" role="list">
                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/5/7</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/%E3%83%9F%E3%83%A3%E3%83%B3%E3%83%9E%E3%83%BC%E7%8A%B6%E6%B3%81%20260507.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマー状況 260507</a></li>
                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/5/11</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/%E3%83%9F%E3%83%A3%E3%83%B3%E3%83%9E%E3%83%BC%E7%8A%B6%E6%B3%81%20260511.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマー状況 260511</a></li>
@@ -721,14 +806,22 @@
         <!-- Right column: reports -->
         <div class="myanmar-dual__col myanmar-dual__col--right">
           <div class="myanmar-dual__head">
-            <p class="myanmar-dual__title">ミャンマーレポート</p>
-            <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;事業環境、人事関連等、事業にまつわる情報をまとめています</p>
+            <div class="myanmar-dual__head-text">
+              <p class="myanmar-dual__title">ミャンマーレポート</p>
+              <p class="myanmar-dual__desc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;事業環境、人事関連等、事業にまつわる情報をまとめています</p>
+            </div>
+            <div class="ms-list-search">
+              <label for="ms-search-right" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">このリストを検索</label>
+              <input type="search" id="ms-search-right" class="ms-filter-bar__input ms-list-search__input" placeholder="このリストを検索" autocomplete="off" />
+              <button type="button" class="ms-filter-bar__clear" id="ms-search-right-clear" aria-label="検索をクリア" hidden>×</button>
+            </div>
           </div>
           <!-- Item count + page arrows (filled by the pagination script) -->
           <div class="ms-pager-info" id="ms-pager-right" aria-live="polite" hidden></div>
           <div class="myanmar-dual__box">
           <div class="myanmar-scroll-wrapper">
             <div class="myanmar-list__scroll" id="myanmar-scroll-r">
+              <p class="ms-empty" id="ms-empty-right" hidden>該当するレポートが見つかりません</p>
               <ul class="myanmar-list" role="list">
 
 
@@ -987,11 +1080,19 @@
           page = parseInt(saved[key], 10) || 1;
         }
 
+        // Rows visible after the shared search + year filter. Pager counts,
+        // numbers and scroll-sync all work off this.
         function getItems() {
+          return Array.prototype.filter.call(list.children, function (el) {
+            return el.classList.contains("myanmar-list__item") && !el.classList.contains("is-filter-hidden");
+          });
+        }
+        function getAllItems() {
           return Array.prototype.filter.call(list.children, function (el) {
             return el.classList.contains("myanmar-list__item");
           });
         }
+
 
         function itemScrollTop(item) {
           var cell = item.firstElementChild || item;
@@ -1083,10 +1184,74 @@
         } else {
           renderBar(getItems());
         }
+
+        // Returned so the shared filter handler below can re-render both
+        // pagers when the search or year dropdown changes.
+        return {
+          list: list,
+          all: getAllItems,
+          rerender: function () {
+            page = 1;
+            ignoreScrollUntil = Date.now() + 120;
+            box.scrollTop = 0;
+            renderBar(getItems());
+          },
+          hidePager: function () {
+            info.hidden = true;
+            box.scrollTop = 0;
+          }
+        };
       }
 
-      initPager("left", "myanmar-scroll", "ms-pager-left");
-      initPager("right", "myanmar-scroll-r", "ms-pager-right");
+      var pagers = [
+        initPager("left", "myanmar-scroll", "ms-pager-left"),
+        initPager("right", "myanmar-scroll-r", "ms-pager-right")
+      ];
+
+      // ── Per-list Search ──
+      // Each list has its own search box in its header (filters only that
+      // list). The pager for a list hides when its result set is empty, and
+      // the "該当するレポートが見つかりません" message takes its place.
+      var searches = [
+        { pager: pagers[0], input: document.getElementById("ms-search-left"),  clear: document.getElementById("ms-search-left-clear"),  empty: document.getElementById("ms-empty-left")  },
+        { pager: pagers[1], input: document.getElementById("ms-search-right"), clear: document.getElementById("ms-search-right-clear"), empty: document.getElementById("ms-empty-right") }
+      ];
+
+      function runFilterFor(s) {
+        var q = s.input ? (s.input.value || "").trim().toLowerCase() : "";
+        if (s.clear) s.clear.hidden = !q;
+        var allItems = s.pager.all();
+        var visible = 0;
+        allItems.forEach(function (item) {
+          var dateEl = item.querySelector(".myanmar-list__date");
+          var linkEl = item.querySelector(".myanmar-list__link");
+          var dateText = dateEl ? dateEl.textContent : "";
+          var titleText = linkEl ? linkEl.textContent : "";
+          var okSearch = !q || (dateText + " " + titleText).toLowerCase().indexOf(q) >= 0;
+          if (okSearch) {
+            item.classList.remove("is-filter-hidden");
+            visible++;
+          } else {
+            item.classList.add("is-filter-hidden");
+          }
+        });
+        if (visible === 0) {
+          s.pager.hidePager();
+          if (s.empty) s.empty.hidden = false;
+        } else {
+          if (s.empty) s.empty.hidden = true;
+          s.pager.rerender();
+        }
+      }
+
+      searches.forEach(function (s) {
+        if (s.input) s.input.addEventListener("input", function () { runFilterFor(s); });
+        if (s.clear) s.clear.addEventListener("click", function () {
+          s.input.value = "";
+          runFilterFor(s);
+          s.input.focus();
+        });
+      });
     })();
   </script>
 </body>

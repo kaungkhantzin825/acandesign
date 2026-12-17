@@ -459,7 +459,7 @@
       padding: 1.25rem 1.5rem;
       border-radius: 8px;
       width: 100%;
-      margin-top: 95px;
+      margin-top: 0;      /* the search box above now carries the top offset */
     }
 
     .blog-category-box__head {
@@ -506,6 +506,73 @@
     }
 
     .blog-card[hidden] { display: none !important; }
+    .blog-card.is-search-hidden { display: none !important; }
+
+    /* ══════════════════════════════
+       SEARCH BOX — lives in the sidebar, above the カテゴリ box. Filters
+       posts by title and tag text, combined with the category filter
+       (intersection). Hiding a card only sets a class; the HTML keeps every
+       post so search engines still see the full list.
+    ══════════════════════════════ */
+    .blog-search {
+      position: relative;
+      margin-top: 95px;   /* align with the top of the list panel on desktop */
+      margin-bottom: 0.9rem;
+    }
+    .blog-search__input {
+      width: 100%;
+      padding: 0.55rem 2.5rem 0.55rem 2.3rem;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.88rem;
+      color: #1a1a2e;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat left 0.7rem center / 16px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .blog-search__input::placeholder { color: #9ca3af; }
+    .blog-search__input:focus {
+      outline: none;
+      border-color: #12499e;
+      box-shadow: 0 0 0 3px rgba(18, 73, 158, 0.12);
+    }
+    .blog-search__clear {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: none;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .blog-search__clear:hover { background: #d1d5db; color: #374151; }
+    .blog-search__clear[hidden] { display: none; }
+
+    .blog-search-empty {
+      padding: 3rem 1.4rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .blog-search-empty[hidden] { display: none; }
+    .blog-search-empty strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
 
     /* ══════════════════════════════
        PAGINATION — switched on by the script at the end of the page
@@ -874,15 +941,16 @@
 
       /* Sidebar */
       .dl-sidebar { width: 100%; flex-basis: auto; }
+      .blog-search { margin-top: 0; }  /* stacked layout: no top offset */
       .blog-category-box { width: 100%; box-sizing: border-box; margin-top: 0; }
       .dl-sidebar-cta { width: 100%; margin-top: 0; }
       .blog-filter-tabs { width: 100%; margin: 0.75rem 0 1rem; }
     }
 
-    /* Desktop: the count bar pushes the box down 34px, so move the sidebar's
-       category box down by the same amount to keep their tops level. */
+    /* Desktop: the count bar pushes the list panel down 34px, so move the
+       sidebar's search box down by the same amount to keep tops level. */
     @media (min-width: 1024px) {
-      .dl-body.is-paged .blog-category-box { margin-top: calc(95px + 34px); }
+      .dl-body.is-paged .blog-search { margin-top: calc(95px + 34px); }
     }
 
     @media (max-width: 768px) {
@@ -999,6 +1067,11 @@
       <div class="dl-scroll-wrapper">
       <div class="dl-panel__scroll" id="dl-scroll">
         <ul class="blog-list" role="list">
+          <!-- Search empty state (hidden until a search returns no matches) -->
+          <li class="blog-search-empty" id="blog-search-empty" hidden>
+            <strong>該当する記事が見つかりません</strong>
+            別のキーワードでお試しください。
+          </li>
           <li class="blog-card" data-cat="bpo-kpo">
             <a href="management" class="blog-card__link">
               <div class="blog-card__image">
@@ -2310,6 +2383,13 @@
     <!-- Right: Sidebar -->
     <aside class="dl-sidebar">
 
+      <!-- ── Search box ── -->
+      <div class="blog-search">
+        <label for="blog-search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">記事を検索</label>
+        <input type="search" id="blog-search-input" class="blog-search__input" placeholder="記事を検索（タイトル・タグから）" autocomplete="off" />
+        <button type="button" class="blog-search__clear" id="blog-search-clear" aria-label="検索をクリア" hidden>×</button>
+      </div>
+
       <!-- Category -->
       <div class="blog-category-box">
         <div class="blog-category-box__head">カテゴリ</div>
@@ -2499,8 +2579,13 @@
           return el.classList.contains("blog-card");
         });
       }
+      // Cards visible after both the category filter (`hidden` attribute)
+      // and the search (`is-search-hidden` class) have been applied. Pager
+      // counts, numbers, and scroll-sync below all work off this.
       function getShown() {
-        return cardsInList().filter(function (c) { return !c.hidden; });
+        return cardsInList().filter(function (c) {
+          return !c.hidden && !c.classList.contains("is-search-hidden");
+        });
       }
       function activeFilter() {
         var tab = document.querySelector(".blog-filter-tab.is-active");
@@ -2633,6 +2718,67 @@
         jumpToPage(page);
       } else {
         renderBar(getShown());
+      }
+
+      // ── Search ──
+      // Hides cards whose title or tag text does not contain the query
+      // (case-insensitive, trimmed). Combined with the category filter as an
+      // intersection: both must match for a card to show. Clearing the search
+      // keeps the current category.
+      var searchEl = document.getElementById("blog-search-input");
+      var clearEl = document.getElementById("blog-search-clear");
+      var emptyEl = document.getElementById("blog-search-empty");
+      if (searchEl && clearEl && emptyEl) {
+        function textOf(card) {
+          var t = card.querySelector(".blog-card__title");
+          var tags = card.querySelector(".blog-card__tags");
+          var cat = card.querySelector(".blog-card__category");
+          return ((t ? t.textContent : "") + " " +
+                  (tags ? tags.textContent : "") + " " +
+                  (cat ? cat.textContent : "")).toLowerCase();
+        }
+        function runSearch() {
+          var q = (searchEl.value || "").trim().toLowerCase();
+          clearEl.hidden = !q;
+          var all = cardsInList();
+          if (!q) {
+            all.forEach(function (c) { c.classList.remove("is-search-hidden"); });
+          } else {
+            all.forEach(function (c) {
+              if (textOf(c).indexOf(q) >= 0) c.classList.remove("is-search-hidden");
+              else c.classList.add("is-search-hidden");
+            });
+          }
+          var shown = getShown();
+          emptyEl.hidden = shown.length > 0;
+          if (shown.length === 0) {
+            info.hidden = true;
+            box.scrollTop = 0;
+          } else {
+            info.hidden = false;
+            page = 1;
+            ignoreScrollUntil = Date.now() + 120;
+            box.scrollTop = 0;
+            renderBar(shown);
+          }
+        }
+        searchEl.addEventListener("input", runSearch);
+        clearEl.addEventListener("click", function () {
+          searchEl.value = "";
+          runSearch();
+          searchEl.focus();
+        });
+
+        // Also run after category tab / sidebar item is clicked, so that the
+        // empty state and pager re-reflect the new intersection
+        document.addEventListener("click", function (e) {
+          if (e.target.closest(".blog-filter-tab, .blog-category-item")) {
+            // applyFilter() has already run; just re-evaluate visibility
+            var shown = getShown();
+            emptyEl.hidden = shown.length > 0;
+            info.hidden = shown.length === 0;
+          }
+        });
       }
     })();
   </script>

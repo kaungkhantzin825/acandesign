@@ -232,6 +232,72 @@
     .dl-pager__btn:disabled { opacity: 0.35; cursor: default; }
     .dl-pager__arrow { font-size: 1.1rem; line-height: 1; }
 
+    /* ══════════════════════════════
+       SEARCH BOX — filters cards by title and description text. Hiding a card
+       only sets a class; the HTML keeps all 37 cards so search engines still
+       see the full list.
+    ══════════════════════════════ */
+    .dl-search {
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+    .dl-search__input {
+      width: 100%;
+      padding: 0.55rem 2.5rem 0.55rem 2.3rem;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.88rem;
+      color: #1a1a2e;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat left 0.7rem center / 16px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dl-search__input::placeholder { color: #9ca3af; }
+    .dl-search__input:focus {
+      outline: none;
+      border-color: #12499e;
+      box-shadow: 0 0 0 3px rgba(18, 73, 158, 0.12);
+    }
+    .dl-search__clear {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: none;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dl-search__clear:hover { background: #d1d5db; color: #374151; }
+    .dl-search__clear[hidden] { display: none; }
+
+    .dl-card.is-search-hidden { display: none !important; }
+
+    .dl-search-empty {
+      padding: 3rem 1.4rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .dl-search-empty[hidden] { display: none; }
+    .dl-search-empty strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
+
     /* Download Card */
     .dl-card {
       display: flex;
@@ -691,11 +757,12 @@
       .dl-sidebar { flex: 0 0 330px; min-width: 0; }
       .dl-merits { width: 100%; }
     }
-    /* Desktop: align the sidebar's merits card top with the list box top
-       (below the breadcrumb and, when paged, the count bar). */
+    /* Desktop: align the sidebar's first card top with the list box top
+       (below the breadcrumb and, when paged, the count bar). The search box
+       is now the first sidebar item, so the offset lives on it. */
     @media (min-width: 1101px) {
-      .dl-merits { margin-top: 39px; }
-      .dl-body.is-paged .dl-merits { margin-top: calc(39px + 38px); }
+      .dl-search { margin-top: 39px; }
+      .dl-body.is-paged .dl-search { margin-top: calc(39px + 38px); }
     }
     @media (max-width: 1100px) {
       .dl-main-col { width: 100%; margin-left: 0; flex: none; }
@@ -749,6 +816,12 @@
         <div class="dl-panel__sub">資料の概要をご確認の上、ダウンロードしてください。</div>
         <div class="dl-scroll-wrapper">
       <div class="dl-panel__scroll" id="dl-scroll">
+
+        <!-- Search empty state (hidden until a search returns no matches) -->
+        <p class="dl-search-empty" id="dl-search-empty" hidden>
+          <strong>該当する資料が見つかりません</strong>
+          別のキーワードでお試しください。
+        </p>
 
         <!-- Card 1 -->
         <div class="dl-card">
@@ -1331,6 +1404,13 @@
     <!-- Right: Sidebar -->
     <aside class="dl-sidebar">
 
+      <!-- ── Search box ── -->
+      <div class="dl-search">
+        <label for="dl-search-input" class="blog-post__title--sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">資料を検索</label>
+        <input type="search" id="dl-search-input" class="dl-search__input" placeholder="資料を検索（例：AI、BPO、人材、組織）" autocomplete="off" />
+        <button type="button" class="dl-search__clear" id="dl-search-clear" aria-label="検索をクリア" hidden>×</button>
+      </div>
+
       <!-- Merits -->
       <div class="dl-merits">
         <div class="dl-merits__head">資料ダウンロードのメリット</div>
@@ -1427,7 +1507,14 @@
       var page = 1;
       var ignoreScrollUntil = 0;
 
+      // Every .dl-card still inside the box, except any hidden by the search.
+      // The pager counts, numbers, and scroll-sync below all work off this.
       function getCards() {
+        return Array.prototype.filter.call(box.children, function (el) {
+          return el.classList.contains("dl-card") && !el.classList.contains("is-search-hidden");
+        });
+      }
+      function getAllCards() {
         return Array.prototype.filter.call(box.children, function (el) {
           return el.classList.contains("dl-card");
         });
@@ -1545,6 +1632,53 @@
         jumpToPage(page);
       } else {
         renderBar(getCards());
+      }
+
+      // ── Search ──
+      // Hides cards whose title or description does not contain the query
+      // (case-insensitive, trimmed). The pager re-counts from the visible
+      // cards. Clearing the search shows every card again.
+      var searchEl = document.getElementById("dl-search-input");
+      var clearEl = document.getElementById("dl-search-clear");
+      var emptyEl = document.getElementById("dl-search-empty");
+      if (searchEl && clearEl && emptyEl) {
+        function textOf(card) {
+          var t = card.querySelector(".dl-card__title");
+          var d = card.querySelector(".dl-card__desc");
+          return ((t ? t.textContent : "") + " " + (d ? d.textContent : "")).toLowerCase();
+        }
+        function runSearch() {
+          var q = (searchEl.value || "").trim().toLowerCase();
+          clearEl.hidden = !q;
+          var all = getAllCards();
+          if (!q) {
+            all.forEach(function (c) { c.classList.remove("is-search-hidden"); });
+          } else {
+            all.forEach(function (c) {
+              if (textOf(c).indexOf(q) >= 0) c.classList.remove("is-search-hidden");
+              else c.classList.add("is-search-hidden");
+            });
+          }
+          var visible = getCards();
+          emptyEl.hidden = visible.length > 0;
+          // No results: hide the page bar; otherwise re-count from page 1
+          if (visible.length === 0) {
+            info.hidden = true;
+            box.scrollTop = 0;
+          } else {
+            info.hidden = false;
+            page = 1;
+            ignoreScrollUntil = Date.now() + 120;
+            box.scrollTop = 0;
+            renderBar(visible);
+          }
+        }
+        searchEl.addEventListener("input", runSearch);
+        clearEl.addEventListener("click", function () {
+          searchEl.value = "";
+          runSearch();
+          searchEl.focus();
+        });
       }
     })();
   </script>
