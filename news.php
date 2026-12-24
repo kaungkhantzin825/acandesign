@@ -38,15 +38,15 @@
       box-sizing: border-box;
     }
 
-    .news-page a,
-    .news-page button {
+    :where(.news-page) a,
+    :where(.news-page) button {
       color: inherit;
       text-decoration: none;
       cursor: pointer;
       transition: 0.18s ease;
     }
 
-    .news-page button {
+    :where(.news-page) button {
       background: none;
       border: 0;
       padding: 0;

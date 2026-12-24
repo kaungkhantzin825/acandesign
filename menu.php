@@ -1,4 +1,24 @@
-<?php include_once __DIR__ . '/chat-widget.php'; ?>
+<?php
+include_once __DIR__ . '/chat-widget.php';
+
+$menuSeoPath = $seo['path'] ?? '';
+$menuSeoType = $seo['type'] ?? '';
+$menuReqPath = '/' . trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+$menuPath    = $menuSeoPath !== '' ? $menuSeoPath : $menuReqPath;
+
+$activeNav = '';
+if ($menuPath === '/services' || strpos($menuPath, '/services/') === 0) {
+  $activeNav = 'services';
+} elseif ($menuPath === '/news' || $menuReqPath === '/news.php') {
+  $activeNav = 'news';
+} elseif ($menuPath === '/blog-page' || $menuSeoType === 'article') {
+  $activeNav = 'blog';
+} elseif ($menuPath === '/myanmar-situation') {
+  $activeNav = 'myanmar';
+} elseif ($menuPath === '/profile') {
+  $activeNav = 'profile';
+}
+?>
 <style>
   /* ── Header bar layout ──
      Laid out left-to-right with the button pair pushed right by an auto
@@ -12,13 +32,23 @@
   }
 
   .site-header__nav {
-    gap: clamp(1.35rem, 2vw, 2.5rem);
-    margin-left: clamp(2rem, 4.5vw, 7.5rem);
+    gap: clamp(1rem, 1.8vw, 2.25rem);
+    margin-left: auto;
     margin-right: auto;
   }
 
+  .site-header__nav a {
+    text-decoration: none;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: "Anonymous Pro", monospace;
+    white-space: nowrap;
+    transition: color var(--transition);
+  }
+
   .site-header__nav a.is-active {
-    color: #12499e;
+    color: #12499e !important;
     position: relative;
   }
 
@@ -33,6 +63,10 @@
     border-radius: 2px;
   }
 
+  .site-nav-drawer__link.is-active {
+    color: #12499e;
+  }
+
   .site-header__logo,
   .site-header__cta {
     flex-shrink: 0;
@@ -41,8 +75,9 @@
   /* Tighten up before the bar runs out of room */
   @media (max-width: 1200px) {
     .site-header__nav {
-      gap: 1.05rem;
-      margin-left: 2rem;
+      gap: 0.95rem;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .site-header__nav a {
@@ -173,11 +208,11 @@
       <span>A CAN SOLUTIONS</span>
     </a>
     <nav class="site-header__nav" aria-label="Main navigation">
-      <a href="/#services">サービス</a>
-      <a href="news"<?php if (($seo['path'] ?? '') === '/news' || trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') === 'news') echo ' class="is-active" aria-current="page"'; ?>>新着情報</a>
-      <a href="blog-page">BLOG</a>
-      <a href="myanmar-situation">Myanmar situation</a>
-      <a href="profile">会社情報&nbsp;&nbsp;</a>
+      <a href="/#services"<?php if ($activeNav === 'services') echo ' class="is-active" aria-current="page"'; ?>>サービス</a>
+      <a href="news"<?php if ($activeNav === 'news') echo ' class="is-active" aria-current="page"'; ?>>新着情報</a>
+      <a href="blog-page"<?php if ($activeNav === 'blog') echo ' class="is-active" aria-current="page"'; ?>>BLOG</a>
+      <a href="myanmar-situation"<?php if ($activeNav === 'myanmar') echo ' class="is-active" aria-current="page"'; ?>>Myanmar situation</a>
+      <a href="profile"<?php if ($activeNav === 'profile') echo ' class="is-active" aria-current="page"'; ?>>会社情報</a>
     </nav>
     <a href="download" class="site-header__cta site-header__cta--dl">資料ダウンロード <span class="site-header__cta-icon">&rarr;</span></a>
     <a href="contactus" class="site-header__cta">お問い合わせ <span class="site-header__cta-icon">&rarr;</span></a>
@@ -191,11 +226,11 @@
 
 <!-- Mobile drawer (outside header so it drops below the fixed bar) -->
 <nav class="site-nav-drawer" id="navDrawer" aria-label="モバイルナビゲーション">
-  <a href="/#services" class="site-nav-drawer__link">サービス</a>
-  <a href="news" class="site-nav-drawer__link">新着情報</a>
-  <a href="blog-page" class="site-nav-drawer__link">BLOG</a>
-  <a href="myanmar-situation" class="site-nav-drawer__link">Myanmar situation</a>
-  <a href="profile" class="site-nav-drawer__link">会社情報</a>
+  <a href="/#services" class="site-nav-drawer__link<?php if ($activeNav === 'services') echo ' is-active'; ?>">サービス</a>
+  <a href="news" class="site-nav-drawer__link<?php if ($activeNav === 'news') echo ' is-active'; ?>">新着情報</a>
+  <a href="blog-page" class="site-nav-drawer__link<?php if ($activeNav === 'blog') echo ' is-active'; ?>">BLOG</a>
+  <a href="myanmar-situation" class="site-nav-drawer__link<?php if ($activeNav === 'myanmar') echo ' is-active'; ?>">Myanmar situation</a>
+  <a href="profile" class="site-nav-drawer__link<?php if ($activeNav === 'profile') echo ' is-active'; ?>">会社情報</a>
   <div class="site-nav-drawer__ctas">
     <a href="download" class="site-nav-drawer__cta site-nav-drawer__cta--dl">資料ダウンロード &rarr;</a>
     <a href="contactus" class="site-nav-drawer__cta">お問い合わせ &rarr;</a>
@@ -220,6 +255,38 @@
         btn.classList.remove('is-open');
         btn.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    // Highlight "サービス" when scrolling within the service sections on the home page
+    document.addEventListener('DOMContentLoaded', function () {
+      var servicesNavLinks = document.querySelectorAll('.site-header__nav a[href="/#services"], .site-nav-drawer a[href="/#services"]');
+      var serviceAnchor = document.getElementById('services');
+      if (!serviceAnchor || servicesNavLinks.length === 0) return;
+
+      var serviceIds = ['#services', '#data-services', '#technology', '#design-team', '#bpo-services', '#kpo-services', '#consulting-services'];
+      var serviceEls = serviceIds.map(function (id) { return document.querySelector(id); }).filter(Boolean);
+
+      function updateServiceActive() {
+        var inServices = false;
+        var checkY = window.scrollY + 140;
+        if (serviceEls.length > 0) {
+          var firstTop = serviceEls[0].getBoundingClientRect().top + window.scrollY;
+          var lastEl = serviceEls[serviceEls.length - 1];
+          var lastBottom = lastEl.getBoundingClientRect().bottom + window.scrollY;
+          inServices = checkY >= firstTop && checkY <= lastBottom;
+        }
+        if (!inServices && serviceIds.indexOf(window.location.hash) !== -1 && window.scrollY > 100) {
+          inServices = true;
+        }
+        servicesNavLinks.forEach(function (el) {
+          el.classList.toggle('is-active', inServices);
+        });
+      }
+
+      window.addEventListener('scroll', updateServiceActive, { passive: true });
+      window.addEventListener('hashchange', updateServiceActive);
+      window.addEventListener('load', updateServiceActive);
+      updateServiceActive();
     });
   })();
 </script>
