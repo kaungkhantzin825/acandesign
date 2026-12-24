@@ -12,9 +12,25 @@
   }
 
   .site-header__nav {
-    gap: clamp(2.5rem, 2.2vw, 2.75rem);
-    margin-left: clamp(9rem, 5vw, 8.5rem);
+    gap: clamp(1.35rem, 2vw, 2.5rem);
+    margin-left: clamp(2rem, 4.5vw, 7.5rem);
     margin-right: auto;
+  }
+
+  .site-header__nav a.is-active {
+    color: #12499e;
+    position: relative;
+  }
+
+  .site-header__nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -19px;
+    height: 3px;
+    background: #12499e;
+    border-radius: 2px;
   }
 
   .site-header__logo,
@@ -25,8 +41,8 @@
   /* Tighten up before the bar runs out of room */
   @media (max-width: 1200px) {
     .site-header__nav {
-      gap: 1.1rem;
-      margin-left: 7.25rem;
+      gap: 1.05rem;
+      margin-left: 2rem;
     }
 
     .site-header__nav a {
@@ -158,6 +174,7 @@
     </a>
     <nav class="site-header__nav" aria-label="Main navigation">
       <a href="/#services">サービス</a>
+      <a href="news"<?php if (($seo['path'] ?? '') === '/news' || trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') === 'news') echo ' class="is-active" aria-current="page"'; ?>>新着情報</a>
       <a href="blog-page">BLOG</a>
       <a href="myanmar-situation">Myanmar situation</a>
       <a href="profile">会社情報&nbsp;&nbsp;</a>
@@ -175,6 +192,7 @@
 <!-- Mobile drawer (outside header so it drops below the fixed bar) -->
 <nav class="site-nav-drawer" id="navDrawer" aria-label="モバイルナビゲーション">
   <a href="/#services" class="site-nav-drawer__link">サービス</a>
+  <a href="news" class="site-nav-drawer__link">新着情報</a>
   <a href="blog-page" class="site-nav-drawer__link">BLOG</a>
   <a href="myanmar-situation" class="site-nav-drawer__link">Myanmar situation</a>
   <a href="profile" class="site-nav-drawer__link">会社情報</a>

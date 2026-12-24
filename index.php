@@ -4579,6 +4579,353 @@
     }
 
     /* ══════════════════════════════════════════
+       NEWS / 新着情報
+       ══════════════════════════════════════════ */
+    .home-news {
+        width: 100%;
+        padding: 4.5rem 0;
+        background: #f3f7fd;
+    }
+
+    .home-news__inner {
+        width: 86%;
+        max-width: 1320px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: center;
+    }
+
+    .home-news__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-news__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0 0 0.5rem;
+        font-family: "Anonymous Pro", "Roboto Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #12499e;
+        line-height: 1;
+    }
+
+    .home-news__eyebrow-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+    }
+
+    .home-news__eyebrow-bar {
+        display: block;
+        width: 24px;
+        height: 2.5px;
+        background: #12499e;
+        border-radius: 2px;
+    }
+
+    .home-news__eyebrow-dot {
+        display: block;
+        width: 5px;
+        height: 2.5px;
+        background: #e8483c;
+        border-radius: 2px;
+    }
+
+    .home-news__title {
+        font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+        font-weight: 900;
+        color: #0a0f2e;
+        margin: 0 0 1.65rem;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+    }
+
+    .home-news__all {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.95rem;
+        padding: 0.82rem 1.7rem;
+        border-radius: 999px;
+        background: #12499e;
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .home-news__all:hover {
+        background: #0d3a80;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(18, 73, 158, 0.2);
+    }
+
+    .home-news__all svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.22s ease;
+    }
+
+    .home-news__all:hover svg {
+        transform: translateX(3px);
+    }
+
+    .home-news__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid #d9e4f5;
+    }
+
+    .home-news__row {
+        border-bottom: 1px solid #d9e4f5;
+    }
+
+    .home-news__item {
+        display: grid;
+        grid-template-columns: 96px 124px minmax(0, 1fr) 40px;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.45rem 0.5rem;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.2s ease;
+    }
+
+    .home-news__item:hover {
+        background: rgba(255, 255, 255, 0.65);
+    }
+
+    .home-news__item:focus-visible {
+        outline: 2px solid #12499e;
+        outline-offset: -2px;
+    }
+
+    .home-news__date {
+        font-family: "Roboto Mono", "Anonymous Pro", monospace;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #5b6472;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+
+    .home-news__badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 112px;
+        padding: 0.34rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .home-news__badge--notice {
+        background: #dce8ff;
+        color: #1d4ed8;
+    }
+
+    .home-news__badge--blog {
+        background: #d3f3e1;
+        color: #0f7644;
+    }
+
+    .home-news__badge--myanmar {
+        background: #ebe4ff;
+        color: #6d28d9;
+    }
+
+    .home-news__subject {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        min-width: 0;
+    }
+
+    .home-news__item-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.55;
+    }
+
+    .home-news__new {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        font-family: "Roboto Mono", "Anonymous Pro", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #dc2626;
+        white-space: nowrap;
+    }
+
+    .home-news__new::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #dc2626;
+        flex-shrink: 0;
+    }
+
+    .home-news__arrow {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #c9d8ef;
+        background: rgba(255, 255, 255, 0.55);
+        color: #12499e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: end;
+        transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .home-news__arrow svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .home-news__item:hover .home-news__arrow {
+        background: #12499e;
+        border-color: #12499e;
+        color: #ffffff;
+        transform: translateX(2px);
+    }
+
+    .home-news__item--external:hover .home-news__arrow {
+        transform: translate(2px, -2px);
+    }
+
+    @media (max-width: 960px) {
+        .home-news__inner {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .home-news__head {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+        }
+
+        .home-news__head-text {
+            flex: 1 1 auto;
+        }
+
+        .home-news__title {
+            margin-bottom: 0;
+        }
+    }
+
+    @media (max-width: 680px) {
+        .home-news {
+            padding: 3rem 0 3.5rem;
+        }
+
+        .home-news__inner {
+            width: 90%;
+            gap: 1.5rem;
+        }
+
+        .home-news__head {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.75rem 1rem;
+        }
+
+        .home-news__title {
+            font-size: clamp(24px, 6.5vw, 32px);
+            margin-bottom: 0;
+        }
+
+        .home-news__all {
+            padding: 0.65rem 1.25rem;
+            gap: 0.65rem;
+            font-size: 0.82rem;
+        }
+
+        .home-news__item {
+            grid-template-columns: auto auto 1fr 36px;
+            grid-template-rows: auto auto;
+            gap: 0.55rem 0.65rem;
+            padding: 1.2rem 0;
+        }
+
+        .home-news__date {
+            grid-column: 1;
+            grid-row: 1;
+            font-size: 0.8rem;
+        }
+
+        .home-news__badge {
+            grid-column: 2;
+            grid-row: 1;
+            box-sizing: border-box;
+            width: 100px;
+            max-width: 100px;
+            justify-self: start;
+            padding: 0.28rem 0.5rem;
+            font-size: 0.72rem;
+        }
+
+        .home-news__subject {
+            display: contents;
+        }
+
+        .home-news__new {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: start;
+            align-self: center;
+        }
+
+        .home-news__item-title {
+            grid-column: 1 / 4;
+            grid-row: 2;
+            font-size: 0.92rem;
+            color: #0a0f2e;
+        }
+
+        .home-news__arrow {
+            grid-column: 4;
+            grid-row: 1 / 3;
+            align-self: center;
+            width: 36px;
+            height: 36px;
+        }
+    }
+
+    /* ══════════════════════════════════════════
        AI ASSISTANT STEPS (こんなご相談にお答えします)
        ══════════════════════════════════════════ */
     .home-ai-steps {
@@ -5066,7 +5413,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </section>
-    
+
+    <section class="home-news" id="news" aria-labelledby="home-news-title">
+      <div class="home-news__inner">
+        <div class="home-news__head">
+          <div class="home-news__head-text">
+            <p class="home-news__eyebrow">
+              <span class="home-news__eyebrow-mark" aria-hidden="true">
+                <span class="home-news__eyebrow-bar"></span>
+                <span class="home-news__eyebrow-dot"></span>
+              </span>
+              <span>NEWS</span>
+            </p>
+            <h2 class="home-news__title reveal reveal--pop" id="home-news-title">新着情報</h2>
+          </div>
+          <a href="news" class="home-news__all">
+            <span>一覧を見る</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="home-news__list reveal" role="list">
+          <li class="home-news__row">
+            <a href="news#holiday" class="home-news__item">
+              <time class="home-news__date" datetime="2026-12-23">2026.12.23</time>
+              <span class="home-news__badge home-news__badge--notice">お知らせ</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">年末年始の営業と休業期間中の対応について</span>
+                <span class="home-news__new">NEW</span>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="home-news__row">
+            <a href="apparent_through" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-13">2026.12.13</time>
+              <span class="home-news__badge home-news__badge--blog">ブログ</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">現場に足を運ぶことで、見えてきたもの</span>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="home-news__row">
+            <a href="assets/pdf/2026年11月 ミャンマーレポート（月次総括）｜A CAN SOLUTIONS.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-03">2026.12.03</time>
+              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">ミャンマーレポート 2026年11月号（PDF）</span>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <section class="home-ai-steps">
       <div class="home-ai-steps__inner">
