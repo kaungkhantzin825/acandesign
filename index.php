@@ -5455,6 +5455,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </li>
 
           <li class="home-news__row">
+            <a href="apparent_through_php" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-20">2026.12.20</time>
+              <span class="home-news__badge home-news__badge--blog">ブログ</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">離れていても、任せられる組織になってきた</span>
+                <span class="home-news__new">NEW</span>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="home-news__row">
             <a href="apparent_through" class="home-news__item home-news__item--external">
               <time class="home-news__date" datetime="2026-12-13">2026.12.13</time>
               <span class="home-news__badge home-news__badge--blog">ブログ</span>
