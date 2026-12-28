@@ -1159,6 +1159,7 @@
 
       // [date, categoryIndex, title, url]
       var records = [
+        ['2026.12.27', 1, '支えられ、学び、成長した一年に感謝して', 'apparent_through_gratitude'],
         ['2026.12.23', 0, '年末年始の営業と休業期間中の対応について', '#holiday'],
         ['2026.12.20', 1, '離れていても、任せられる組織になってきた', 'apparent_through_php'],
         ['2026.12.13', 1, '現場に足を運ぶことで、見えてきたもの', 'apparent_through'],

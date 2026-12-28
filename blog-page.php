@@ -2389,6 +2389,47 @@
 
 
 
+           <li class="blog-card" data-cat="sunday-column">
+            <a href="apparent_through_gratitude" class="blog-card__link">
+              <div class="blog-card__image">
+                <img src="assets/img/width_89990.png" alt="ミャンマーとの距離を、ゼロにする" width="300" height="170" loading="lazy" decoding="async" />
+              </div>
+              <div class="blog-card__content">
+                <div class="blog-card__header">
+                  <time class="blog-card__date" datetime="2026/12/27">2026/12/27</time>
+                </div>
+                <h3 class="blog-card__title">支えられ、学び、成長した一年に感謝して
+
+
+                
+                </p></h3>
+                <div class="blog-card__category">日曜コラム</div>
+                <div class="blog-card__tags" style="gap: 0px;">
+                  <span class="blog-card__tag">＃2026年を振り返る</span>
+                  <span class="blog-card__tag">＃一年の感謝</span>
+                   <span class="blog-card__tag">＃経営者の視点</span>
+                    <span class="blog-card__tag">＃ミャンマーBPO</span>
+                     <span class="blog-card__tag">＃組織づくり</span>
+                      <span class="blog-card__tag">＃人材育成</span>
+                       <span class="blog-card__tag">＃広島</span>
+                        <span class="blog-card__tag">＃A CAN SOLUTIONS</span>
+                        
+                        
+                
+
+                         
+
+
+               
+                     
+                </div>
+              </div>
+            </a>
+        </li>
+
+
+
+
         </ul>
         <script>
           // Newest post first. The cards above stay in the order they were written

@@ -5436,14 +5436,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </div>
 
+        <?php
+        // NEW shows for 7 days from the post date (Japan time), same rule as news.php
+        $newsToday = new DateTimeImmutable('today', new DateTimeZone('Asia/Tokyo'));
+        $isNewsNew = function ($date) use ($newsToday) {
+          $posted = new DateTimeImmutable($date, new DateTimeZone('Asia/Tokyo'));
+          return $posted <= $newsToday && $posted > $newsToday->modify('-7 days');
+        };
+        ?>
         <ul class="home-news__list reveal" role="list">
+          <li class="home-news__row">
+            <a href="apparent_through_gratitude" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-27">2026.12.27</time>
+              <span class="home-news__badge home-news__badge--blog">ブログ</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">支えられ、学び、成長した一年に感謝して</span>
+                <?php if ($isNewsNew('2026-12-27')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+
           <li class="home-news__row">
             <a href="news#holiday" class="home-news__item">
               <time class="home-news__date" datetime="2026-12-23">2026.12.23</time>
               <span class="home-news__badge home-news__badge--notice">お知らせ</span>
               <span class="home-news__subject">
                 <span class="home-news__item-title">年末年始の営業と休業期間中の対応について</span>
-                <span class="home-news__new">NEW</span>
+                <?php if ($isNewsNew('2026-12-23')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -5460,39 +5485,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <span class="home-news__badge home-news__badge--blog">ブログ</span>
               <span class="home-news__subject">
                 <span class="home-news__item-title">離れていても、任せられる組織になってきた</span>
-                <span class="home-news__new">NEW</span>
-              </span>
-              <span class="home-news__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="home-news__row">
-            <a href="apparent_through" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-13">2026.12.13</time>
-              <span class="home-news__badge home-news__badge--blog">ブログ</span>
-              <span class="home-news__subject">
-                <span class="home-news__item-title">現場に足を運ぶことで、見えてきたもの</span>
-              </span>
-              <span class="home-news__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="home-news__row">
-            <a href="assets/pdf/2026年11月 ミャンマーレポート（月次総括）｜A CAN SOLUTIONS.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-03">2026.12.03</time>
-              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
-              <span class="home-news__subject">
-                <span class="home-news__item-title">ミャンマーレポート 2026年11月号（PDF）</span>
+                <?php if ($isNewsNew('2026-12-20')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
