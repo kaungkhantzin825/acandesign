@@ -23,6 +23,7 @@ $adminNav = [
     ['href' => 'dashboard.php',              'icon' => 'fas fa-tachometer-alt',     'label' => t('nav.dashboard')],
     ['href' => 'contacts.php',               'icon' => 'fas fa-envelope-open-text', 'label' => t('nav.contacts')],
     ['href' => 'newsletter-subscribers.php', 'icon' => 'fas fa-users',              'label' => t('nav.subscribers')],
+    ['href' => 'chat-history.php',           'icon' => 'fas fa-comments',           'label' => t('nav.chat')],
     ['header' => t('nav.h.newsletter')],
     ['href' => 'send-newsletter.php',        'icon' => 'fas fa-paper-plane',        'label' => t('nav.send')],
     ['href' => 'newsletter-history.php',     'icon' => 'fas fa-history',            'label' => t('nav.history')],
@@ -47,7 +48,7 @@ $adminNav = [
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css" />
   <?= $extraHead ?? '' ?>
-  <link rel="stylesheet" href="css/admin.css?v=4" />
+  <link rel="stylesheet" href="css/admin.css?v=5" />
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
