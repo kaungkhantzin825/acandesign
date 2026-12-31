@@ -191,6 +191,7 @@ function admin_strings(): array
         'chat.visitor'        => ['訪問者', 'Visitor'],
         'chat.ai'             => ['AI', 'AI'],
         'chat.no_text'        => ['（テキストの回答なし。フォームなどを表示した可能性があります）', '(No text answer. A form or card may have been shown)'],
+        'chat.no_answer'      => ['（回答を受信できませんでした。通信エラー、または回答前に終了した可能性があります）', '(No answer was received. Connection error, or the visitor left before the answer)'],
         'chat.status.ok'      => ['完了', 'Complete'],
         'chat.status.partial' => ['途中で終了', 'Cut off'],
         'chat.status.error'   => ['エラー', 'Error'],

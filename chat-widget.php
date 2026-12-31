@@ -30,5 +30,5 @@
   };
 </script>
 <!-- Copies each question + answer to admin/chat-history.php; must stay before embed.js -->
-<script src="/assets/js/chat-logger.js?v=1"></script>
+<script src="/assets/js/chat-logger.js?v=2"></script>
 <script src="assets/js/embed.js" async></script>

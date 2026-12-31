@@ -169,7 +169,7 @@ require __DIR__ . '/partials/header.php';
                 <?php if ($turn['answer'] !== ''): ?>
                   <div class="chat-log__text"><?= htmlspecialchars($turn['answer']) ?></div>
                 <?php else: ?>
-                  <div class="chat-log__text text-muted"><?= te('chat.no_text') ?></div>
+                  <div class="chat-log__text text-muted"><?= te($turn['status'] === 'ok' ? 'chat.no_text' : 'chat.no_answer') ?></div>
                 <?php endif; ?>
               </div>
             <?php endforeach; ?>

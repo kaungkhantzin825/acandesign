@@ -103,8 +103,10 @@
       return readStream(turn, copy);
     }).then(function () {
       finish(turn, turn.failed ? "error" : "ok");
-    }, function () {
-      finish(turn, turn.answer ? "partial" : "error");
+    }, function (error) {
+      // AbortError = the visitor reset the chat before the answer finished.
+      var stopped = error && error.name === "AbortError";
+      finish(turn, turn.answer || stopped ? "partial" : "error");
     });
   }
 
