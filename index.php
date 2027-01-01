@@ -5437,11 +5437,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <?php
-        // NEW shows for 7 days from the post date (Japan time), same rule as news.php
+        // NEW shows only on the latest published post (Japan time), until a newer one is posted.
+        // Same rule as news.php. Rows below must stay newest first.
         $newsToday = new DateTimeImmutable('today', new DateTimeZone('Asia/Tokyo'));
-        $isNewsNew = function ($date) use ($newsToday) {
+        $newsLatest = null;
+        $isNewsNew = function ($date) use ($newsToday, &$newsLatest) {
           $posted = new DateTimeImmutable($date, new DateTimeZone('Asia/Tokyo'));
-          return $posted <= $newsToday && $posted > $newsToday->modify('-7 days');
+          if ($posted > $newsToday) return false;
+          $newsLatest = $newsLatest ?? $date;
+          return $date === $newsLatest;
         };
         ?>
         <ul class="home-news__list reveal" role="list">

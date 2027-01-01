@@ -1217,6 +1217,12 @@
 
       var dateJST = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
 
+      // NEW shows only on the latest published post, until a newer one is posted (same rule as index.php)
+      var latest = records.find(function (r) {
+        return r[0].replace(/\./g, '-') <= dateJST;
+      });
+      var latestDate = latest ? latest[0] : '';
+
       function escHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1232,8 +1238,7 @@
         var url   = rec[3];
         var local = url.charAt(0) === '#';
         var iso   = date.replace(/\./g, '-');
-        var age   = (Date.parse(dateJST) - Date.parse(iso)) / 86400000;
-        var mark  = (age >= 0 && age < 7) ? '<span class="news-fresh">NEW</span>' : '';
+        var mark  = date === latestDate ? '<span class="news-fresh">NEW</span>' : '';
         var isPdf = /\.pdf$/i.test(url);
         var pdf   = isPdf ? '<span class="news-pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#news-ic-file"/></svg>PDF</span>' : '';
         var tagCls = c > 0 ? ' news-tag c' + c : ' news-tag';
