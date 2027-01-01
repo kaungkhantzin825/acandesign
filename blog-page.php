@@ -2430,6 +2430,57 @@
 
 
 
+
+         <li class="blog-card" data-cat="sunday-column">
+            <a href="apparent_through_gratitude" class="blog-card__link">
+              <div class="blog-card__image">
+                <img src="assets/img/width_2027.png" alt="ミャンマーとの距離を、ゼロにする" width="300" height="170" loading="lazy" decoding="async" />
+              </div>
+              <div class="blog-card__content">
+                <div class="blog-card__header">
+                  <time class="blog-card__date" datetime="2027/1/1">2027/1/1</time>
+                </div>
+                <h3 class="blog-card__title">2027年 新年のご挨拶
+〜人とAIの力を合わせ、さらなる挑戦の一年へ〜
+
+
+
+                
+                </p></h3>
+                <div class="blog-card__category">日曜コラム</div>
+                <div class="blog-card__tags" style="gap: 0px;">
+                  <span class="blog-card__tag">＃新年のご挨拶</span>
+                   <span class="blog-card__tag">＃2027年</span>
+                    <span class="blog-card__tag">＃A CAN SOLUTIONS</span>
+                     <span class="blog-card__tag">＃広島</span>
+                      <span class="blog-card__tag">＃ミャンマー</span>
+                       <span class="blog-card__tag">＃ヤンゴン</span>
+                        <span class="blog-card__tag">＃AI活用</span>
+                         <span class="blog-card__tag">＃人材育成</span>
+                          <span class="blog-card__tag">＃KPO</span>
+                            <span class="blog-card__tag">＃BPO</span>
+                            <span class="blog-card__tag">＃業務改善</span>
+                             <span class="blog-card__tag">＃海外ビジネス</span>
+                              <span class="blog-card__tag">＃新たな挑戦</span>
+                 
+                        
+                        
+                
+
+                         
+
+
+               
+                     
+                </div>
+              </div>
+            </a>
+        </li>
+
+
+
+
+
         </ul>
         <script>
           // Newest post first. The cards above stay in the order they were written

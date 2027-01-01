@@ -794,6 +794,8 @@
                   <li class="myanmar-list__item"><span class="myanmar-list__date">2026/11/30</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/20261130ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマー状況 261130</a></li>
 
                   
+                <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/14</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/20261214ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマー状況261214</a></li>
+                <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/28</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/20261228ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマー状況261228</a></li>
               </ul>
             </div>
             <div class="myanmar-scrollbar" id="myanmar-scrollbar">
@@ -834,9 +836,7 @@
                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/11/2</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年11月2日ミャンマーレポート（概況、人材関連）.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年11月</a></li>
                                  <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/3</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/2026年11月 ミャンマーレポート（月次総括）｜A CAN SOLUTIONS.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年12月</a></li>
 
-                                 <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/14</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/20261214ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年14月</a></li>
 
- <li class="myanmar-list__item"><span class="myanmar-list__date">2026/12/28</span><span class="myanmar-list__cat">BPO/KPO活用ガイド</span><a href="assets/pdf/20261228ミャンマーレポート.pdf" target="_blank" rel="noopener" class="myanmar-list__link">ミャンマーレポート26年28月</a></li>
 
 
               </ul>

@@ -5450,7 +5450,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <time class="home-news__date" datetime="2026-12-28">2026.12.28</time>
               <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">ミャンマーレポート26年28月</span>
+                <span class="home-news__item-title">ミャンマー状況261228</span>
                 <?php if ($isNewsNew('2026-12-28')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
@@ -5484,7 +5484,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <time class="home-news__date" datetime="2026-12-14">2026.12.14</time>
               <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">ミャンマーレポート26年14月</span>
+                <span class="home-news__item-title">ミャンマー状況261214</span>
                 <?php if ($isNewsNew('2026-12-14')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
