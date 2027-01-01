@@ -2403,7 +2403,9 @@
 
                 
                 </p></h3>
-                <div class="blog-card__category">日曜コラム</div>
+                <div class="blog-card__category" style="
+    margin-top: 15px;
+">日曜コラム</div>
                 <div class="blog-card__tags" style="gap: 0px;">
                   <span class="blog-card__tag">＃2026年を振り返る</span>
                   <span class="blog-card__tag">＃一年の感謝</span>
