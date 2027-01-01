@@ -5480,12 +5480,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </li>
 
           <li class="home-news__row">
-            <a href="assets/pdf/20261214ミャンマーレポート.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-14">2026.12.14</time>
-              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
+            <a href="apparent_through_gratitude" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-27">2026.12.27</time>
+              <span class="home-news__badge home-news__badge--blog">ブログ</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">ミャンマー状況261214</span>
-                <?php if ($isNewsNew('2026-12-14')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+                <span class="home-news__item-title">支えられ、学び、成長した一年に感謝して</span>
+                <?php if ($isNewsNew('2026-12-27')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
