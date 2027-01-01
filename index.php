@@ -5446,12 +5446,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ?>
         <ul class="home-news__list reveal" role="list">
           <li class="home-news__row">
-            <a href="assets/pdf/20261228ミャンマーレポート.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-28">2026.12.28</time>
-              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
+            <a href="apparent_through_2027" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2027-01-01">2027.01.01</time>
+              <span class="home-news__badge home-news__badge--blog">ブログ</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">ミャンマー状況261228</span>
-                <?php if ($isNewsNew('2026-12-28')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+                <span class="home-news__item-title">2027年 新年のご挨拶〜人とAIの力を合わせ、さらなる挑戦の一年へ〜</span>
+                <?php if ($isNewsNew('2027-01-01')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -5463,12 +5463,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </li>
 
           <li class="home-news__row">
-            <a href="apparent_through_gratitude" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-27">2026.12.27</time>
-              <span class="home-news__badge home-news__badge--blog">ブログ</span>
+            <a href="assets/pdf/20261228ミャンマーレポート.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-28">2026.12.28</time>
+              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">支えられ、学び、成長した一年に感謝して</span>
-                <?php if ($isNewsNew('2026-12-27')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+                <span class="home-news__item-title">ミャンマー状況261228</span>
+                <?php if ($isNewsNew('2026-12-28')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">

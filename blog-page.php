@@ -2432,22 +2432,19 @@
 
 
          <li class="blog-card" data-cat="sunday-column">
-            <a href="apparent_through_gratitude" class="blog-card__link">
+            <a href="apparent_through_2027" class="blog-card__link">
               <div class="blog-card__image">
-                <img src="assets/img/width_2027.png" alt="ミャンマーとの距離を、ゼロにする" width="300" height="170" loading="lazy" decoding="async" />
+                <img src="assets/img/width_2027.png" alt="2027年 新年のご挨拶" width="300" height="170" loading="lazy" decoding="async" />
               </div>
               <div class="blog-card__content">
                 <div class="blog-card__header">
                   <time class="blog-card__date" datetime="2027/1/1">2027/1/1</time>
                 </div>
-                <h3 class="blog-card__title">2027年 新年のご挨拶
-〜人とAIの力を合わせ、さらなる挑戦の一年へ〜
-
-
-
-                
-                </p></h3>
-                <div class="blog-card__category">日曜コラム</div>
+                <h3 class="blog-card__title">2027年 新年のご挨拶<br>
+〜人とAIの力を合わせ、さらなる挑戦の一年へ〜</h3>
+                <div class="blog-card__category" style="
+    margin-top: -1px;
+">日曜コラム</div>
                 <div class="blog-card__tags" style="gap: 0px;">
                   <span class="blog-card__tag">＃新年のご挨拶</span>
                    <span class="blog-card__tag">＃2027年</span>
