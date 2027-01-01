@@ -5446,6 +5446,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ?>
         <ul class="home-news__list reveal" role="list">
           <li class="home-news__row">
+            <a href="assets/pdf/20261228ミャンマーレポート.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-28">2026.12.28</time>
+              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
+              <span class="home-news__subject">
+                <span class="home-news__item-title">ミャンマーレポート26年28月</span>
+                <?php if ($isNewsNew('2026-12-28')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+              </span>
+              <span class="home-news__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="home-news__row">
             <a href="apparent_through_gratitude" class="home-news__item home-news__item--external">
               <time class="home-news__date" datetime="2026-12-27">2026.12.27</time>
               <span class="home-news__badge home-news__badge--blog">ブログ</span>
@@ -5463,29 +5480,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </li>
 
           <li class="home-news__row">
-            <a href="news#holiday" class="home-news__item">
-              <time class="home-news__date" datetime="2026-12-23">2026.12.23</time>
-              <span class="home-news__badge home-news__badge--notice">お知らせ</span>
+            <a href="assets/pdf/20261214ミャンマーレポート.pdf" target="_blank" rel="noopener" class="home-news__item home-news__item--external">
+              <time class="home-news__date" datetime="2026-12-14">2026.12.14</time>
+              <span class="home-news__badge home-news__badge--myanmar">ミャンマー情報</span>
               <span class="home-news__subject">
-                <span class="home-news__item-title">年末年始の営業と休業期間中の対応について</span>
-                <?php if ($isNewsNew('2026-12-23')): ?><span class="home-news__new">NEW</span><?php endif; ?>
-              </span>
-              <span class="home-news__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="home-news__row">
-            <a href="apparent_through_php" class="home-news__item home-news__item--external">
-              <time class="home-news__date" datetime="2026-12-20">2026.12.20</time>
-              <span class="home-news__badge home-news__badge--blog">ブログ</span>
-              <span class="home-news__subject">
-                <span class="home-news__item-title">離れていても、任せられる組織になってきた</span>
-                <?php if ($isNewsNew('2026-12-20')): ?><span class="home-news__new">NEW</span><?php endif; ?>
+                <span class="home-news__item-title">ミャンマーレポート26年14月</span>
+                <?php if ($isNewsNew('2026-12-14')): ?><span class="home-news__new">NEW</span><?php endif; ?>
               </span>
               <span class="home-news__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
